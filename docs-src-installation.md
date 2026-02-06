@@ -1,8 +1,4 @@
-<a id="installation"></a>
-
 # Installation
-
-<a id="pypi"></a>
 
 ## PyPI
 
@@ -12,8 +8,6 @@ You can install from PyPI via `pip`:
 pip install yardang 
 ```
 
-<a id="conda"></a>
-
 ## Conda
 
 You can install from `conda-forge` via `conda` (or `mamba`, etc):
@@ -21,8 +15,6 @@ You can install from `conda-forge` via `conda` (or `mamba`, etc):
 ```bash
 conda install yardang -c conda-forge 
 ```
-
-<a id="source"></a>
 
 ## Source
 

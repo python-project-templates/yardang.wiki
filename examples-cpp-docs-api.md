@@ -1,20 +1,8 @@
-<a id="calculator-c-api-documentation"></a>
-
 # Calculator C++ API Documentation
 
 This page demonstrates how to use breathe to document C++ code with yardang.
 
-<a id="calculator-class"></a>
-
 ## Calculator Class
-
-<a id="_CPPv4N4calc10CalculatorE"></a>
-
-<a id="_CPPv3N4calc10CalculatorE"></a>
-
-<a id="_CPPv2N4calc10CalculatorE"></a>
-
-<a id="calc::Calculator"></a>
 
 ### class Calculator
 
@@ -36,39 +24,15 @@ Subclassed by [calc::ScientificCalculator](#calculatorclasscalc_1_1_scientific_c
 
 ### Public Functions
 
-<a id="_CPPv4N4calc10Calculator10CalculatorEv"></a>
-
-<a id="_CPPv3N4calc10Calculator10CalculatorEv"></a>
-
-<a id="_CPPv2N4calc10Calculator10CalculatorEv"></a>
-
-<a id="calc::Calculator::Calculator"></a>
-
 ### Calculator()
 
 Default constructor.
 
 Initializes an empty calculator with no operation history.
 
-<a id="_CPPv4N4calc10CalculatorD0Ev"></a>
-
-<a id="_CPPv3N4calc10CalculatorD0Ev"></a>
-
-<a id="_CPPv2N4calc10CalculatorD0Ev"></a>
-
-<a id="calc::Calculator::~Calculator"></a>
-
 ### virtual ~Calculator()
 
 Destructor.
-
-<a id="_CPPv4N4calc10Calculator3addEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator3addEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator3addEdd"></a>
-
-<a id="calc::Calculator::add__double.double"></a>
 
 ### double add(double a, double b)
 
@@ -84,14 +48,6 @@ Add two numbers.
 *   **Returns:**
     The sum of a and b.
 
-<a id="_CPPv4N4calc10Calculator8subtractEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator8subtractEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator8subtractEdd"></a>
-
-<a id="calc::Calculator::subtract__double.double"></a>
-
 ### double subtract(double a, double b)
 
 Subtract two numbers.
@@ -106,14 +62,6 @@ Subtract two numbers.
 *   **Returns:**
     The difference (a - b).
 
-<a id="_CPPv4N4calc10Calculator8multiplyEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator8multiplyEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator8multiplyEdd"></a>
-
-<a id="calc::Calculator::multiply__double.double"></a>
-
 ### double multiply(double a, double b)
 
 Multiply two numbers.
@@ -127,14 +75,6 @@ Multiply two numbers.
     *   **b** – The second factor.
 *   **Returns:**
     The product of a and b.
-
-<a id="_CPPv4N4calc10Calculator6divideEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator6divideEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator6divideEdd"></a>
-
-<a id="calc::Calculator::divide__double.double"></a>
 
 ### double divide(double a, double b)
 
@@ -156,14 +96,6 @@ Division by zero will throw an exception.
 *   **Returns:**
     The quotient (a / b).
 
-<a id="_CPPv4NK4calc10Calculator10getHistoryEv"></a>
-
-<a id="_CPPv3NK4calc10Calculator10getHistoryEv"></a>
-
-<a id="_CPPv2NK4calc10Calculator10getHistoryEv"></a>
-
-<a id="calc::Calculator::getHistoryC"></a>
-
 ### [std](api#_CPPv4St)::vector<[OperationResult](api#_CPPv4N4calc15OperationResultE)> getHistory() const
 
 Get the history of all operations.
@@ -171,25 +103,9 @@ Get the history of all operations.
 *   **Returns:**
     A vector containing all operation results.
 
-<a id="_CPPv4N4calc10Calculator12clearHistoryEv"></a>
-
-<a id="_CPPv3N4calc10Calculator12clearHistoryEv"></a>
-
-<a id="_CPPv2N4calc10Calculator12clearHistoryEv"></a>
-
-<a id="calc::Calculator::clearHistory"></a>
-
 ### void clearHistory()
 
 Clear the operation history.
-
-<a id="_CPPv4NK4calc10Calculator17getOperationCountEv"></a>
-
-<a id="_CPPv3NK4calc10Calculator17getOperationCountEv"></a>
-
-<a id="_CPPv2NK4calc10Calculator17getOperationCountEv"></a>
-
-<a id="calc::Calculator::getOperationCountC"></a>
 
 ### size\_t getOperationCount() const
 
@@ -200,14 +116,6 @@ Get the number of operations performed.
 
 ### Protected Functions
 
-<a id="_CPPv4N4calc10Calculator15recordOperationERK15OperationResult"></a>
-
-<a id="_CPPv3N4calc10Calculator15recordOperationERK15OperationResult"></a>
-
-<a id="_CPPv2N4calc10Calculator15recordOperationERK15OperationResult"></a>
-
-<a id="calc::Calculator::recordOperation__OperationResultCR"></a>
-
 ### void recordOperation(const [OperationResult](api#_CPPv4N4calc15OperationResultE) \&result)
 
 Record an operation in the history.
@@ -215,17 +123,7 @@ Record an operation in the history.
 *   **Parameters:**
     **result** – The result to record.
 
-<a id="scientificcalculator-class"></a>
-
 ## ScientificCalculator Class
-
-<a id="_CPPv4N4calc20ScientificCalculatorE"></a>
-
-<a id="_CPPv3N4calc20ScientificCalculatorE"></a>
-
-<a id="_CPPv2N4calc20ScientificCalculatorE"></a>
-
-<a id="calc::ScientificCalculator"></a>
 
 ### class ScientificCalculator : public [calc](api#_CPPv44calc)::[Calculator](api#_CPPv4N4calc10CalculatorE)
 
@@ -234,14 +132,6 @@ An extended calculator with scientific functions.
 This class inherits from [Calculator](#calculatorclasscalc_1_1_calculator) and adds advanced mathematical operations like power and square root.
 
 ### Public Functions
-
-<a id="_CPPv4N4calc20ScientificCalculator5powerEdd"></a>
-
-<a id="_CPPv3N4calc20ScientificCalculator5powerEdd"></a>
-
-<a id="_CPPv2N4calc20ScientificCalculator5powerEdd"></a>
-
-<a id="calc::ScientificCalculator::power__double.double"></a>
 
 ### double power(double base, double exponent)
 
@@ -252,14 +142,6 @@ Calculate the power of a number.
     *   **exponent** – The exponent.
 *   **Returns:**
     base raised to the power of exponent.
-
-<a id="_CPPv4N4calc20ScientificCalculator10squareRootEd"></a>
-
-<a id="_CPPv3N4calc20ScientificCalculator10squareRootEd"></a>
-
-<a id="_CPPv2N4calc20ScientificCalculator10squareRootEd"></a>
-
-<a id="calc::ScientificCalculator::squareRoot__double"></a>
 
 ### double squareRoot(double value)
 
@@ -272,19 +154,9 @@ Calculate the square root of a number.
 *   **Returns:**
     The square root of value.
 
-<a id="enumerations"></a>
-
 ## Enumerations
 
-<a id="operation-enum"></a>
-
 ### Operation Enum
-
-<a id="_CPPv4N4calc9OperationE"></a>
-
-<a id="_CPPv3N4calc9OperationE"></a>
-
-<a id="_CPPv2N4calc9OperationE"></a>
 
 ### enum class [calc](api#_CPPv44calc)::Operation
 
@@ -292,61 +164,25 @@ Enumeration of supported arithmetic operations.
 
 *Values:*
 
-<a id="_CPPv4N4calc9Operation3ADDE"></a>
-
-<a id="_CPPv3N4calc9Operation3ADDE"></a>
-
-<a id="_CPPv2N4calc9Operation3ADDE"></a>
-
 ### enumerator ADD
 
 Addition operation.
-
-<a id="_CPPv4N4calc9Operation8SUBTRACTE"></a>
-
-<a id="_CPPv3N4calc9Operation8SUBTRACTE"></a>
-
-<a id="_CPPv2N4calc9Operation8SUBTRACTE"></a>
 
 ### enumerator SUBTRACT
 
 Subtraction operation.
 
-<a id="_CPPv4N4calc9Operation8MULTIPLYE"></a>
-
-<a id="_CPPv3N4calc9Operation8MULTIPLYE"></a>
-
-<a id="_CPPv2N4calc9Operation8MULTIPLYE"></a>
-
 ### enumerator MULTIPLY
 
 Multiplication operation.
-
-<a id="_CPPv4N4calc9Operation6DIVIDEE"></a>
-
-<a id="_CPPv3N4calc9Operation6DIVIDEE"></a>
-
-<a id="_CPPv2N4calc9Operation6DIVIDEE"></a>
 
 ### enumerator DIVIDE
 
 Division operation.
 
-<a id="structures"></a>
-
 ## Structures
 
-<a id="operationresult"></a>
-
 ### OperationResult
-
-<a id="_CPPv4N4calc15OperationResultE"></a>
-
-<a id="_CPPv3N4calc15OperationResultE"></a>
-
-<a id="_CPPv2N4calc15OperationResultE"></a>
-
-<a id="calc::OperationResult"></a>
 
 ### struct OperationResult
 
@@ -354,57 +190,21 @@ Structure to hold the result of a calculation.
 
 ### Public Members
 
-<a id="_CPPv4N4calc15OperationResult5valueE"></a>
-
-<a id="_CPPv3N4calc15OperationResult5valueE"></a>
-
-<a id="_CPPv2N4calc15OperationResult5valueE"></a>
-
-<a id="calc::OperationResult::value__double"></a>
-
 ### double value
 
 The calculated value.
-
-<a id="_CPPv4N4calc15OperationResult9operationE"></a>
-
-<a id="_CPPv3N4calc15OperationResult9operationE"></a>
-
-<a id="_CPPv2N4calc15OperationResult9operationE"></a>
-
-<a id="calc::OperationResult::operation__Operation"></a>
 
 ### [Operation](api#_CPPv4N4calc9OperationE) operation
 
 The operation that was performed.
 
-<a id="_CPPv4N4calc15OperationResult11descriptionE"></a>
-
-<a id="_CPPv3N4calc15OperationResult11descriptionE"></a>
-
-<a id="_CPPv2N4calc15OperationResult11descriptionE"></a>
-
-<a id="calc::OperationResult::description__ss"></a>
-
 ### [std](api#_CPPv4St)::string description
 
 Human-readable description of the operation.
 
-<a id="functions"></a>
-
 ## Functions
 
-<a id="formatnumber"></a>
-
 ### formatNumber
-
-<a id="_CPPv4N4calc12formatNumberEdi"></a>
-
-<a id="_CPPv3N4calc12formatNumberEdi"></a>
-
-<a id="_CPPv2N4calc12formatNumberEdi"></a>
-
-<a id="calc::formatNumber__double.i"></a>
 
 ### [std](api#_CPPv4St)::string [calc](api#_CPPv44calc)::formatNumber(double value, int precision = 2)
 
@@ -416,27 +216,13 @@ A helper function to format a number as a string.
 *   **Returns:**
     A formatted string representation.
 
-<a id="defines"></a>
-
 ## Defines
-
-<a id="c.MAX_HISTORY_SIZE"></a>
 
 ### MAX\_HISTORY\_SIZE 1000
 
 Maximum number of operations to store in history.
 
-<a id="type-definitions"></a>
-
 ## Type Definitions
-
-<a id="_CPPv4N4calc11HistoryListE"></a>
-
-<a id="_CPPv3N4calc11HistoryListE"></a>
-
-<a id="_CPPv2N4calc11HistoryListE"></a>
-
-<a id="calc::HistoryList"></a>
 
 ### typedef [std](api#_CPPv4St)::vector<[OperationResult](api#_CPPv4N4calc15OperationResultE)> [calc](api#_CPPv44calc)::HistoryList
 

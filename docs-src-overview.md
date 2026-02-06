@@ -1,10 +1,6 @@
-<a id="overview"></a>
-
 # Overview
 
 `yardang` is a tool to configure the most common [Sphinx](https://www.sphinx-doc.org/en/master/) options directly from a `pyproject.toml`. Sphinx relies on a `conf.py` file and Makefiles, but these usually overlap a substantial amount with information already stored in the repository (e.g. in the `pyproject.toml`). Within an organization, these files tend to include a substantial amount of overlapping information.
-
-<a id="integrations"></a>
 
 ## Integrations
 
@@ -16,8 +12,6 @@
 *   [Autodoc Pydantic](https://autodoc-pydantic.readthedocs.io/en/stable/users/examples.html)
 *   [Furo Theme](https://github.com/pradyunsg/furo)
 
-<a id="usage"></a>
-
 ## Usage
 
 `yardang` builds Sphinx via a CLI, which will build docs into `docs/html`:
@@ -25,8 +19,6 @@
 ```bash
 yardang build 
 ```
-
-<a id="github-pages"></a>
 
 ### GitHub Pages
 

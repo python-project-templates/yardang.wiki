@@ -1,5 +1,3 @@
-<a id="structs"></a>
-
 # Structs
 
 *   [Struct `calculator::Calculator`](api-crates-calculator-structs-calculator::Calculator)

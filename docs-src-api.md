@@ -1,18 +1,8 @@
-<a id="api-reference"></a>
-
 # API Reference
-
-<a id="python-api"></a>
 
 ## Python API
 
-<a id="module-yardang.build"></a>
-
-<a id="yardang-build"></a>
-
 ### yardang.build
-
-<a id="yardang.build.generate_docs_configuration"></a>
 
 ### yardang.build.generate\_docs\_configuration(\*, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List | None = None, use\_autoapi: bool | None = None, autoapi\_ignore: List | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str = 'tool.yardang', previous\_versions: bool | None = False, adjust\_arguments: Callable = None, adjust\_template: Callable = None)
 
@@ -77,8 +67,6 @@ Breathe/Doxygen configuration is loaded from `[tool.yardang.breathe]` with the f
 *   `show-include`: Show #include directives (default: True)
 *   `use-project-refids`: Prefix refids with project name (default: True)
 
-<a id="yardang.build.generate_wiki_configuration"></a>
-
 ### yardang.build.generate\_wiki\_configuration(\*, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List | None = None, use\_autoapi: bool | None = None, autoapi\_ignore: List | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str = 'tool.yardang', previous\_versions: bool | None = False, adjust\_arguments: Callable = None, adjust\_template: Callable = None)
 
 Generate Sphinx configuration for GitHub Wiki markdown output.
@@ -113,8 +101,6 @@ This adds the sphinx\_markdown\_builder extension and sets appropriate options f
     (config\_dir, wiki\_args) where config\_dir is the path to the directory
     : containing the generated conf.py file, and wiki\_args is a dict with wiki configuration for post-processing.
 
-<a id="yardang.build.run_doxygen_if_needed"></a>
-
 ### yardang.build.run\_doxygen\_if\_needed(breathe\_projects: Dict\[str, str], \*, force: bool = False, quiet: bool = False) → Dict\[str, bool]
 
 Run doxygen for breathe projects if needed.
@@ -134,25 +120,13 @@ For each project in breathe\_projects, checks if the XML output directory exists
 >>> results = run_doxygen_if_needed({"mylib": "docs/xml"}) >>> if results.get("mylib"): ...     print("Doxygen ran successfully")
 ```
 
-<a id="module-yardang.cli"></a>
-
-<a id="yardang-cli"></a>
-
 ### yardang.cli
-
-<a id="yardang.cli.build"></a>
 
 ### yardang.cli.build(\*, quiet: bool = False, debug: bool = False, pdb: bool = False, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List\[Path] | None = None, use\_autoapi: bool | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str | None = 'tool.yardang', previous\_versions: bool | None = False)
 
-<a id="yardang.cli.debug"></a>
-
 ### yardang.cli.debug()
 
-<a id="yardang.cli.main"></a>
-
 ### yardang.cli.main()
-
-<a id="yardang.cli.wiki"></a>
 
 ### yardang.cli.wiki(\*, quiet: bool = False, debug: bool = False, pdb: bool = False, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List\[Path] | None = None, use\_autoapi: bool | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str | None = 'tool.yardang', previous\_versions: bool | None = False, output\_dir: str | None = None, skip\_postprocess: bool = False)
 
@@ -160,35 +134,17 @@ Generate GitHub Wiki compatible markdown documentation.
 
 Builds markdown output using sphinx-markdown-builder and post-processes it to be compatible with GitHub Wiki format, including: - Flattening directory structure - Renaming index.md to Home.md - Generating \_Sidebar.md navigation - Generating \_Footer.md - Fixing internal links
 
-<a id="module-yardang.utils"></a>
-
-<a id="yardang-utils"></a>
-
 ### yardang.utils
 
-<a id="yardang.utils.get_config"></a>
-
 ### yardang.utils.get\_config(section='', base='tool.yardang')
-
-<a id="c-example"></a>
 
 ## C++ Example
 
 This is an example of documenting C++ code using breathe integration.
 
-<a id="document-everything"></a>
-
 ### Document Everything
 
 Use `doxygenindex` to document all symbols from Doxygen XML:
-
-<a id="_CPPv4N4calc10CalculatorE"></a>
-
-<a id="_CPPv3N4calc10CalculatorE"></a>
-
-<a id="_CPPv2N4calc10CalculatorE"></a>
-
-<a id="calc::Calculator"></a>
 
 ### class Calculator
 
@@ -212,39 +168,15 @@ Subclassed by [calc::ScientificCalculator](api#calculatorclasscalc_1_1_scientifi
 
 ### Public Functions
 
-<a id="_CPPv4N4calc10Calculator10CalculatorEv"></a>
-
-<a id="_CPPv3N4calc10Calculator10CalculatorEv"></a>
-
-<a id="_CPPv2N4calc10Calculator10CalculatorEv"></a>
-
-<a id="calc::Calculator::Calculator"></a>
-
 ### Calculator()
 
 Default constructor.
 
 Initializes an empty calculator with no operation history.
 
-<a id="_CPPv4N4calc10CalculatorD0Ev"></a>
-
-<a id="_CPPv3N4calc10CalculatorD0Ev"></a>
-
-<a id="_CPPv2N4calc10CalculatorD0Ev"></a>
-
-<a id="calc::Calculator::~Calculator"></a>
-
 ### virtual ~Calculator()
 
 Destructor.
-
-<a id="_CPPv4N4calc10Calculator3addEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator3addEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator3addEdd"></a>
-
-<a id="calc::Calculator::add__double.double"></a>
 
 ### double add(double a, double b)
 
@@ -260,14 +192,6 @@ Add two numbers.
 *   **Returns:**
     The sum of a and b.
 
-<a id="_CPPv4N4calc10Calculator8subtractEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator8subtractEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator8subtractEdd"></a>
-
-<a id="calc::Calculator::subtract__double.double"></a>
-
 ### double subtract(double a, double b)
 
 Subtract two numbers.
@@ -282,14 +206,6 @@ Subtract two numbers.
 *   **Returns:**
     The difference (a - b).
 
-<a id="_CPPv4N4calc10Calculator8multiplyEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator8multiplyEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator8multiplyEdd"></a>
-
-<a id="calc::Calculator::multiply__double.double"></a>
-
 ### double multiply(double a, double b)
 
 Multiply two numbers.
@@ -303,14 +219,6 @@ Multiply two numbers.
     *   **b** – The second factor.
 *   **Returns:**
     The product of a and b.
-
-<a id="_CPPv4N4calc10Calculator6divideEdd"></a>
-
-<a id="_CPPv3N4calc10Calculator6divideEdd"></a>
-
-<a id="_CPPv2N4calc10Calculator6divideEdd"></a>
-
-<a id="calc::Calculator::divide__double.double"></a>
 
 ### double divide(double a, double b)
 
@@ -332,14 +240,6 @@ Division by zero will throw an exception.
 *   **Returns:**
     The quotient (a / b).
 
-<a id="_CPPv4NK4calc10Calculator10getHistoryEv"></a>
-
-<a id="_CPPv3NK4calc10Calculator10getHistoryEv"></a>
-
-<a id="_CPPv2NK4calc10Calculator10getHistoryEv"></a>
-
-<a id="calc::Calculator::getHistoryC"></a>
-
 ### [std](#_CPPv4St)::vector<[OperationResult](#_CPPv4N4calc15OperationResultE)> getHistory() const
 
 Get the history of all operations.
@@ -347,25 +247,9 @@ Get the history of all operations.
 *   **Returns:**
     A vector containing all operation results.
 
-<a id="_CPPv4N4calc10Calculator12clearHistoryEv"></a>
-
-<a id="_CPPv3N4calc10Calculator12clearHistoryEv"></a>
-
-<a id="_CPPv2N4calc10Calculator12clearHistoryEv"></a>
-
-<a id="calc::Calculator::clearHistory"></a>
-
 ### void clearHistory()
 
 Clear the operation history.
-
-<a id="_CPPv4NK4calc10Calculator17getOperationCountEv"></a>
-
-<a id="_CPPv3NK4calc10Calculator17getOperationCountEv"></a>
-
-<a id="_CPPv2NK4calc10Calculator17getOperationCountEv"></a>
-
-<a id="calc::Calculator::getOperationCountC"></a>
 
 ### size\_t getOperationCount() const
 
@@ -376,14 +260,6 @@ Get the number of operations performed.
 
 ### Protected Functions
 
-<a id="_CPPv4N4calc10Calculator15recordOperationERK15OperationResult"></a>
-
-<a id="_CPPv3N4calc10Calculator15recordOperationERK15OperationResult"></a>
-
-<a id="_CPPv2N4calc10Calculator15recordOperationERK15OperationResult"></a>
-
-<a id="calc::Calculator::recordOperation__OperationResultCR"></a>
-
 ### void recordOperation(const [OperationResult](#_CPPv4N4calc15OperationResultE) \&result)
 
 Record an operation in the history.
@@ -393,25 +269,9 @@ Record an operation in the history.
 
 ### Private Members
 
-<a id="_CPPv4N4calc10Calculator8history_E"></a>
-
-<a id="_CPPv3N4calc10Calculator8history_E"></a>
-
-<a id="_CPPv2N4calc10Calculator8history_E"></a>
-
-<a id="calc::Calculator::history___std::vector:OperationResult:"></a>
-
 ### [std](#_CPPv4St)::vector<[OperationResult](#_CPPv4N4calc15OperationResultE)> history\_
 
 History of operations.
-
-<a id="_CPPv4N4calc15OperationResultE"></a>
-
-<a id="_CPPv3N4calc15OperationResultE"></a>
-
-<a id="_CPPv2N4calc15OperationResultE"></a>
-
-<a id="calc::OperationResult"></a>
 
 ### struct OperationResult
 
@@ -421,49 +281,17 @@ Structure to hold the result of a calculation.
 
 ### Public Members
 
-<a id="_CPPv4N4calc15OperationResult5valueE"></a>
-
-<a id="_CPPv3N4calc15OperationResult5valueE"></a>
-
-<a id="_CPPv2N4calc15OperationResult5valueE"></a>
-
-<a id="calc::OperationResult::value__double"></a>
-
 ### double value
 
 The calculated value.
-
-<a id="_CPPv4N4calc15OperationResult9operationE"></a>
-
-<a id="_CPPv3N4calc15OperationResult9operationE"></a>
-
-<a id="_CPPv2N4calc15OperationResult9operationE"></a>
-
-<a id="calc::OperationResult::operation__Operation"></a>
 
 ### [Operation](#_CPPv4N4calc9OperationE) operation
 
 The operation that was performed.
 
-<a id="_CPPv4N4calc15OperationResult11descriptionE"></a>
-
-<a id="_CPPv3N4calc15OperationResult11descriptionE"></a>
-
-<a id="_CPPv2N4calc15OperationResult11descriptionE"></a>
-
-<a id="calc::OperationResult::description__ss"></a>
-
 ### [std](#_CPPv4St)::string description
 
 Human-readable description of the operation.
-
-<a id="_CPPv4N4calc20ScientificCalculatorE"></a>
-
-<a id="_CPPv3N4calc20ScientificCalculatorE"></a>
-
-<a id="_CPPv2N4calc20ScientificCalculatorE"></a>
-
-<a id="calc::ScientificCalculator"></a>
 
 ### class ScientificCalculator : public [calc](#_CPPv44calc)::[Calculator](#_CPPv4N4calc10CalculatorE)
 
@@ -475,14 +303,6 @@ This class inherits from [Calculator](api#calculatorclasscalc_1_1_calculator) an
 
 ### Public Functions
 
-<a id="_CPPv4N4calc20ScientificCalculator5powerEdd"></a>
-
-<a id="_CPPv3N4calc20ScientificCalculator5powerEdd"></a>
-
-<a id="_CPPv2N4calc20ScientificCalculator5powerEdd"></a>
-
-<a id="calc::ScientificCalculator::power__double.double"></a>
-
 ### double power(double base, double exponent)
 
 Calculate the power of a number.
@@ -492,14 +312,6 @@ Calculate the power of a number.
     *   **exponent** – The exponent.
 *   **Returns:**
     base raised to the power of exponent.
-
-<a id="_CPPv4N4calc20ScientificCalculator10squareRootEd"></a>
-
-<a id="_CPPv3N4calc20ScientificCalculator10squareRootEd"></a>
-
-<a id="_CPPv2N4calc20ScientificCalculator10squareRootEd"></a>
-
-<a id="calc::ScientificCalculator::squareRoot__double"></a>
 
 ### double squareRoot(double value)
 
@@ -512,27 +324,11 @@ Calculate the square root of a number.
 *   **Returns:**
     The square root of value.
 
-<a id="_CPPv44calc"></a>
-
-<a id="_CPPv34calc"></a>
-
-<a id="_CPPv24calc"></a>
-
-<a id="calc"></a>
-
 ### namespace calc
 
 The calculator namespace containing all calculator-related classes.
 
 ### Typedefs
-
-<a id="_CPPv4N4calc11HistoryListE"></a>
-
-<a id="_CPPv3N4calc11HistoryListE"></a>
-
-<a id="_CPPv2N4calc11HistoryListE"></a>
-
-<a id="calc::HistoryList"></a>
 
 ### typedef [std](#_CPPv4St)::vector<[OperationResult](#_CPPv4N4calc15OperationResultE)> HistoryList
 
@@ -540,67 +336,29 @@ Type alias for the operation history container.
 
 ### Enums
 
-<a id="_CPPv4N4calc9OperationE"></a>
-
-<a id="_CPPv3N4calc9OperationE"></a>
-
-<a id="_CPPv2N4calc9OperationE"></a>
-
 ### enum class Operation
 
 Enumeration of supported arithmetic operations.
 
 *Values:*
 
-<a id="_CPPv4N4calc9Operation3ADDE"></a>
-
-<a id="_CPPv3N4calc9Operation3ADDE"></a>
-
-<a id="_CPPv2N4calc9Operation3ADDE"></a>
-
 ### enumerator ADD
 
 Addition operation.
-
-<a id="_CPPv4N4calc9Operation8SUBTRACTE"></a>
-
-<a id="_CPPv3N4calc9Operation8SUBTRACTE"></a>
-
-<a id="_CPPv2N4calc9Operation8SUBTRACTE"></a>
 
 ### enumerator SUBTRACT
 
 Subtraction operation.
 
-<a id="_CPPv4N4calc9Operation8MULTIPLYE"></a>
-
-<a id="_CPPv3N4calc9Operation8MULTIPLYE"></a>
-
-<a id="_CPPv2N4calc9Operation8MULTIPLYE"></a>
-
 ### enumerator MULTIPLY
 
 Multiplication operation.
-
-<a id="_CPPv4N4calc9Operation6DIVIDEE"></a>
-
-<a id="_CPPv3N4calc9Operation6DIVIDEE"></a>
-
-<a id="_CPPv2N4calc9Operation6DIVIDEE"></a>
 
 ### enumerator DIVIDE
 
 Division operation.
 
 ### Functions
-
-<a id="_CPPv4N4calc12formatNumberEdi"></a>
-
-<a id="_CPPv3N4calc12formatNumberEdi"></a>
-
-<a id="_CPPv2N4calc12formatNumberEdi"></a>
-
-<a id="calc::formatNumber__double.i"></a>
 
 ### [std](#_CPPv4St)::string formatNumber(double value, int precision = 2)
 
@@ -611,14 +369,6 @@ A helper function to format a number as a string.
     *   **precision** – The number of decimal places.
 *   **Returns:**
     A formatted string representation.
-
-<a id="_CPPv4St"></a>
-
-<a id="_CPPv3St"></a>
-
-<a id="_CPPv2St"></a>
-
-<a id="std"></a>
 
 ### namespace std
 
@@ -634,8 +384,6 @@ This file contains the Calculator class and related utilities for performing bas
 
 ### Defines
 
-<a id="c.MAX_HISTORY_SIZE"></a>
-
 ### MAX\_HISTORY\_SIZE 1000
 
 Maximum number of operations to store in history.
@@ -649,8 +397,6 @@ Implementation of the Calculator class.
 ### *dir* include
 
 ### *dir* src
-
-<a id="document-individual-classes"></a>
 
 ### Document Individual Classes
 
@@ -795,13 +541,9 @@ Calculate the square root of a number.
 *   **Returns:**
     The square root of value.
 
-<a id="rust-example"></a>
-
 ## Rust Example
 
 This is an example of documenting Rust code using sphinx-rust integration.
-
-<a id="document-a-crate"></a>
 
 ### Document a Crate
 
@@ -809,11 +551,7 @@ Use `rust:crate` to document an entire Rust crate:
 
 Version: 0.1.0
 
-<a id="calculator"></a>
-
 ### pub mod calculator;[\[source\]](../../api/crates/calculator/code/calculator.md#rust-code-calculator)
-
-<a id="calculator-library"></a>
 
 #### Calculator Library
 
@@ -821,15 +559,11 @@ A simple calculator library demonstrating Rust documentation with sphinx-rust.
 
 This crate provides basic arithmetic operations and a calculator struct that maintains a history of operations.
 
-<a id="example"></a>
-
 ##### Example
 
 ```rust
 use calculator::{Calculator, Operation};  let mut calc = Calculator::new(); let result = calc.calculate(5.0, 3.0, Operation::Add); assert_eq!(result, 8.0); 
 ```
-
-<a id="id1"></a>
 
 #### Structs
 
@@ -837,20 +571,14 @@ use calculator::{Calculator, Operation};  let mut calc = Calculator::new(); let 
 |-----------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
 | [`ScientificCalculator`](calculator::ScientificCalculator#calculator-ScientificCalculator) | A scientific calculator with additional mathematical functions. |
 
-<a id="id2"></a>
-
 #### Enums
 
 | [`CalculatorError`](calculator::CalculatorError#calculator-CalculatorError)   | Errors that can occur during calculator operations.   |
 |--------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
 
-<a id="document-individual-items"></a>
-
 ### Document Individual Items
 
 Or document specific structs, enums, and functions:
-
-<a id="calculator-Calculator"></a>
 
 ### pub struct Calculator(/\* private fields \*/);
 
@@ -858,23 +586,17 @@ A calculator that performs basic arithmetic operations.
 
 The `Calculator` struct maintains a history of all operations performed, allowing users to review previous calculations.
 
-<a id="examples"></a>
-
 #### Examples
 
 ```rust
 use calculator::Calculator;  let mut calc = Calculator::new(); let sum = calc.add(10.0, 5.0); assert_eq!(sum, 15.0); 
 ```
 
-<a id="calculator-ScientificCalculator"></a>
-
 ### pub struct ScientificCalculator(/\* private fields \*/);
 
 A scientific calculator with additional mathematical functions.
 
 Extends the basic \[`Calculator`] with trigonometric, logarithmic, and other advanced mathematical operations.
-
-<a id="calculator-CalculatorError"></a>
 
 ### pub struct CalculatorError {    DivisionByZero(...),    Overflow(...),}
 
@@ -887,19 +609,13 @@ Errors that can occur during calculator operations.
 *   **Overflow:**
     The result overflowed.
 
-<a id="javascript-example"></a>
-
 ## JavaScript Example
 
 This is an example of documenting JavaScript code using sphinx-js integration.
 
-<a id="document-functions"></a>
-
 ### Document Functions
 
 Use `js:autofunction` to document individual functions:
-
-<a id="add"></a>
 
 ### *static* add(a, b)
 
@@ -911,8 +627,6 @@ Adds two numbers together.
 *   **Returns:**
     **number** – The sum of a and b.
 
-<a id="subtract"></a>
-
 ### *static* subtract(a, b)
 
 Subtracts the second number from the first.
@@ -923,8 +637,6 @@ Subtracts the second number from the first.
 *   **Returns:**
     **number** – The difference of a and b.
 
-<a id="multiply"></a>
-
 ### *static* multiply(a, b)
 
 Multiplies two numbers together.
@@ -934,8 +646,6 @@ Multiplies two numbers together.
     *   **b** (**number**) – The second number.
 *   **Returns:**
     **number** – The product of a and b.
-
-<a id="divide"></a>
 
 ### *static* divide(a, b)
 
@@ -949,21 +659,15 @@ Divides the first number by the second.
 *   **Returns:**
     **number** – The quotient of a divided by b.
 
-<a id="document-classes"></a>
-
 ### Document Classes
 
 Use `js:autoclass` to document classes:
-
-<a id="Calculator"></a>
 
 ### *class* Calculator()
 
 A calculator that performs basic arithmetic operations and maintains history.
 
 Creates a new Calculator instance.
-
-<a id="Calculator.calculate"></a>
 
 ### Calculator.calculate(a, b, operation)
 
@@ -978,16 +682,12 @@ Performs a calculation with the given operands and operation.
 *   **Returns:**
     **number** – The result of the calculation.
 
-<a id="Calculator.clearHistory"></a>
-
 ### Calculator.clearHistory()
 
 Clears the calculation history.
 
 *   **Returns:**
     **void**
-
-<a id="Calculator.getHistory"></a>
 
 ### Calculator.getHistory()
 
@@ -996,8 +696,6 @@ Returns the history of all calculations.
 *   **Returns:**
     **Array.<CalculationResult>** – An array of calculation results.
 
-<a id="Calculator.getLastResult"></a>
-
 ### Calculator.getLastResult()
 
 Gets the last calculation result.
@@ -1005,13 +703,9 @@ Gets the last calculation result.
 *   **Returns:**
     **CalculationResult|null** – The last calculation result, or null if no calculations have been made.
 
-<a id="ScientificCalculator"></a>
-
 ### *class* ScientificCalculator()
 
 A scientific calculator with additional mathematical functions.
-
-<a id="ScientificCalculator.cos"></a>
 
 ### ScientificCalculator.cos(radians)
 
@@ -1021,8 +715,6 @@ Calculates the cosine of an angle in radians.
     *   **radians** (**number**) – The angle in radians.
 *   **Returns:**
     **number** – The cosine of the angle.
-
-<a id="ScientificCalculator.ln"></a>
 
 ### ScientificCalculator.ln(n)
 
@@ -1035,8 +727,6 @@ Calculates the natural logarithm of a number.
 *   **Returns:**
     **number** – The natural logarithm of n.
 
-<a id="ScientificCalculator.log10"></a>
-
 ### ScientificCalculator.log10(n)
 
 Calculates the base-10 logarithm of a number.
@@ -1048,8 +738,6 @@ Calculates the base-10 logarithm of a number.
 *   **Returns:**
     **number** – The base-10 logarithm of n.
 
-<a id="ScientificCalculator.sin"></a>
-
 ### ScientificCalculator.sin(radians)
 
 Calculates the sine of an angle in radians.
@@ -1058,8 +746,6 @@ Calculates the sine of an angle in radians.
     *   **radians** (**number**) – The angle in radians.
 *   **Returns:**
     **number** – The sine of the angle.
-
-<a id="ScientificCalculator.tan"></a>
 
 ### ScientificCalculator.tan(radians)
 

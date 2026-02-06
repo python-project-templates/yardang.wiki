@@ -1,5 +1,3 @@
-<a id="configuration"></a>
-
 # Configuration
 
 Configuration for `yardang` is driven from the `pyproject.toml`, either via standard sections like `project` or from the dedicated `tool.yardang` section. Each option below corresponds to the [Sphinx configuration](https://www.sphinx-doc.org/en/master/usage/configuration.html).
@@ -10,8 +8,6 @@ Here is `yardang`’s own configuration, in `pyproject.toml`
 [tool.yardang] root = "docs/src/home.md" cname = "yardang.python-templates.dev" pages = [     "docs/src/overview.md",     "docs/src/installation.md",     "docs/src/configuration.md", ] use-autoapi = true 
 ```
 
-<a id="name"></a>
-
 ## [`name`](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-project)
 
 The project name is taken from the standard section, or from the `cwd`.
@@ -20,19 +16,13 @@ The project name is taken from the standard section, or from the `cwd`.
 [project] name = "your project name" 
 ```
 
-<a id="title"></a>
-
 ## `title`
 
 Same as `name`
 
-<a id="module"></a>
-
 ## `module`
 
 The module title is taken from the `name`, replacing `-` with `_`, or from the `cwd` doing the same.
-
-<a id="description"></a>
 
 ## `description`
 
@@ -40,23 +30,17 @@ The module title is taken from the `name`, replacing `-` with `_`, or from the `
 [project] description = "your project description" 
 ```
 
-<a id="author"></a>
-
 ## [`author`](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-author)
 
 ```toml
 [project] authors = "your project authors" 
 ```
 
-<a id="version"></a>
-
 ## [`version`](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-version)
 
 ```toml
 [project] version = "0.1.0" 
 ```
-
-<a id="theme"></a>
 
 ## `theme`
 
@@ -66,8 +50,6 @@ Defaults to `furo`.
 [tool.yardang] theme = "furo" 
 ```
 
-<a id="id1"></a>
-
 ## [`theme`](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_theme)
 
 Defaults to `furo`.
@@ -75,8 +57,6 @@ Defaults to `furo`.
 ```toml
 [tool.yardang] theme = "furo" 
 ```
-
-<a id="root"></a>
 
 ## `root`
 
@@ -86,8 +66,6 @@ The root page to use, defaults to `README.md`.
 [tool.yardang] root = "docs/src/index.md" 
 ```
 
-<a id="cname"></a>
-
 ## `cname`
 
 If set, will generate a `CNAME` file for GitHub Pages custom domains.
@@ -95,8 +73,6 @@ If set, will generate a `CNAME` file for GitHub Pages custom domains.
 ```toml
 [tool.yardang] cname = "yardang.python-templates.dev" 
 ```
-
-<a id="pages"></a>
 
 ## `pages`
 
@@ -106,8 +82,6 @@ Pages to include in the contents tree.
 [tool.yardang] pages = [     "docs/src/overview.md",     "docs/src/installation.md",     "docs/src/configuration.md", ] 
 ```
 
-<a id="use-autoapi"></a>
-
 ## `use_autoapi`
 
 Whether or not to use [Sphinx AutoAPI](https://sphinx-autoapi.readthedocs.io/en/latest/). **NOTE:** it is recommended to manually autodoc your code.
@@ -116,23 +90,17 @@ Whether or not to use [Sphinx AutoAPI](https://sphinx-autoapi.readthedocs.io/en/
 [tool.yardang] use-autoapi = true 
 ```
 
-<a id="sphinx-options"></a>
-
 ## Sphinx Options
 
 ```toml
 [tool.yardang] html_theme_options = {} html_static_path = [] html_css_files = [] html_js_files = [] source_suffix = [] exclude_patterns = [] language = "en" pygments_style = "sphinx" 
 ```
 
-<a id="myst"></a>
-
 ## [Myst](https://myst-parser.readthedocs.io/en/latest/#)
 
 ```toml
 [tool.yardang] myst_enable_extensions = ["amsmath", "colon_fence", "dollarmath", "html_image"] myst_fence_as_directive = ["mermaid"] 
 ```
-
-<a id="myst-nb"></a>
 
 ## [Myst-NB](https://myst-nb.readthedocs.io/en/latest/#)
 
@@ -150,8 +118,6 @@ An example follows:
 
 *   [Example Notebook](example)
 
-<a id="autodoc-pydantic-arguments"></a>
-
 ## [Autodoc Pydantic](https://autodoc-pydantic.readthedocs.io/en/stable/users/examples.html) arguments
 
 [Configuration for Autodoc Pydantic](https://autodoc-pydantic.readthedocs.io/en/stable/users/configuration.html).
@@ -160,11 +126,7 @@ An example follows:
 [tool.yardang] autodoc_pydantic_model_show_config_summary = false autodoc_pydantic_model_show_validator_summary = false autodoc_pydantic_model_show_validator_members = false autodoc_pydantic_field_list_validators = false autodoc_pydantic_field_show_constraints = false autodoc_pydantic_model_member_order = "bysource" autodoc_pydantic_model_show_json = true autodoc_pydantic_settings_show_json = false autodoc_pydantic_model_show_field_summary = false 
 ```
 
-<a id="mermaid"></a>
-
 ## Mermaid
-
-<a id="github-admonitions"></a>
 
 ## GitHub Admonitions
 
@@ -182,8 +144,6 @@ Important content
 
 Warning content
 
-<a id="breathe-doxygen-integration"></a>
-
 ## Breathe/Doxygen Integration
 
 Yardang provides integration with [Breathe](https://breathe.readthedocs.io/) for documenting C/C++ code using Doxygen. To use this feature, install yardang with the breathe extra:
@@ -194,8 +154,6 @@ pip install yardang[breathe]
 
 All breathe configuration is under `[tool.yardang.breathe]`.
 
-<a id="projects"></a>
-
 ### `projects`
 
 A dictionary mapping project names to their Doxygen XML output directories.
@@ -203,8 +161,6 @@ A dictionary mapping project names to their Doxygen XML output directories.
 ```toml
 [tool.yardang.breathe] projects = { myproject = "docs/doxygen/xml", another = "path/to/xml" } 
 ```
-
-<a id="default-project"></a>
 
 ### `default-project`
 
@@ -214,8 +170,6 @@ The default project to use when no project is specified in breathe directives.
 [tool.yardang.breathe] default-project = "myproject" 
 ```
 
-<a id="domain-by-extension"></a>
-
 ### `domain-by-extension`
 
 Map file extensions to Sphinx domains.
@@ -223,8 +177,6 @@ Map file extensions to Sphinx domains.
 ```toml
 [tool.yardang.breathe] domain-by-extension = { "hpp" = "cpp", "h" = "cpp", "py" = "py" } 
 ```
-
-<a id="domain-by-file-pattern"></a>
 
 ### `domain-by-file-pattern`
 
@@ -234,8 +186,6 @@ Map file patterns to Sphinx domains.
 [tool.yardang.breathe] domain-by-file-pattern = { "*.hpp" = "cpp" } 
 ```
 
-<a id="projects-source"></a>
-
 ### `projects-source`
 
 Configure source files for automatic Doxygen XML generation.
@@ -243,8 +193,6 @@ Configure source files for automatic Doxygen XML generation.
 ```toml
 [tool.yardang.breathe] projects-source = { auto = ["src", ["file1.hpp", "file2.hpp"]] } 
 ```
-
-<a id="build-directory"></a>
 
 ### `build-directory`
 
@@ -254,8 +202,6 @@ The directory where Doxygen XML is built.
 [tool.yardang.breathe] build-directory = "build/doxygen" 
 ```
 
-<a id="default-members"></a>
-
 ### `default-members`
 
 Default member visibility for doxygenclass directives.
@@ -263,8 +209,6 @@ Default member visibility for doxygenclass directives.
 ```toml
 [tool.yardang.breathe] default-members = ["members", "protected-members", "private-members"] 
 ```
-
-<a id="show-define-initializer"></a>
 
 ### `show-define-initializer`
 
@@ -274,8 +218,6 @@ Show the initializer value for #define macros.
 [tool.yardang.breathe] show-define-initializer = true 
 ```
 
-<a id="show-enumvalue-initializer"></a>
-
 ### `show-enumvalue-initializer`
 
 Show the initializer value for enum values.
@@ -283,8 +225,6 @@ Show the initializer value for enum values.
 ```toml
 [tool.yardang.breathe] show-enumvalue-initializer = true 
 ```
-
-<a id="show-include"></a>
 
 ### `show-include`
 
@@ -294,8 +234,6 @@ Show the #include directive for documented entities.
 [tool.yardang.breathe] show-include = true 
 ```
 
-<a id="implementation-filename-extensions"></a>
-
 ### `implementation-filename-extensions`
 
 List of file extensions considered as implementation files.
@@ -303,8 +241,6 @@ List of file extensions considered as implementation files.
 ```toml
 [tool.yardang.breathe] implementation-filename-extensions = [".c", ".cc", ".cpp"] 
 ```
-
-<a id="doxygen-config-options"></a>
 
 ### `doxygen-config-options`
 
@@ -314,8 +250,6 @@ Additional Doxygen configuration options for auto-generated XML.
 [tool.yardang.breathe] doxygen-config-options = { EXTRACT_ALL = "YES", QUIET = "YES" } 
 ```
 
-<a id="doxygen-aliases"></a>
-
 ### `doxygen-aliases`
 
 Doxygen aliases for custom commands.
@@ -323,8 +257,6 @@ Doxygen aliases for custom commands.
 ```toml
 [tool.yardang.breathe] doxygen-aliases = { "myalias" = "Custom documentation text" } 
 ```
-
-<a id="use-project-refids"></a>
 
 ### `use-project-refids`
 
@@ -334,8 +266,6 @@ Use project-qualified reference IDs to avoid conflicts.
 [tool.yardang.breathe] use-project-refids = true 
 ```
 
-<a id="order-parameters-first"></a>
-
 ### `order-parameters-first`
 
 Order function parameters before other members in documentation.
@@ -344,8 +274,6 @@ Order function parameters before other members in documentation.
 [tool.yardang.breathe] order-parameters-first = true 
 ```
 
-<a id="separate-member-pages"></a>
-
 ### `separate-member-pages`
 
 Generate separate pages for each class member.
@@ -353,8 +281,6 @@ Generate separate pages for each class member.
 ```toml
 [tool.yardang.breathe] separate-member-pages = false 
 ```
-
-<a id="complete-example"></a>
 
 ### Complete Example
 
@@ -370,8 +296,6 @@ Then in your documentation files, you can use breathe directives:
 # API Reference  ## MyClass  \`\`\`{doxygenclass} MyNamespace::MyClass :members: :protected-members: \`\`\`  ## Functions  \`\`\`{doxygenfunction} MyNamespace::myFunction \`\`\` 
 ```
 
-<a id="sphinx-rust-integration"></a>
-
 ## Sphinx-Rust Integration
 
 Yardang provides integration with [sphinx-rust](https://sphinx-rust.readthedocs.io/) for documenting Rust code. To use this feature, install yardang with the sphinx-rust extra:
@@ -382,8 +306,6 @@ pip install yardang[sphinx-rust]
 
 All sphinx-rust configuration is under `[tool.yardang.sphinx-rust]`.
 
-<a id="crates"></a>
-
 ### `crates`
 
 A list of paths to Rust crates to document.
@@ -391,8 +313,6 @@ A list of paths to Rust crates to document.
 ```toml
 [tool.yardang.sphinx-rust] crates = [     "path/to/crate1",     "path/to/crate2", ] 
 ```
-
-<a id="doc-formats"></a>
 
 ### `doc-formats`
 
@@ -404,8 +324,6 @@ A dictionary mapping crate names to their docstring format. Valid values are `"r
 
 **Note:** When using `myst_nb` as your Sphinx parser (which yardang uses by default), use `"myst-nb"` instead of `"markdown"` for markdown docstrings.
 
-<a id="viewcode"></a>
-
 ### `viewcode`
 
 Enable links to the source code for documented items. Defaults to `true`.
@@ -413,8 +331,6 @@ Enable links to the source code for documented items. Defaults to `true`.
 ```toml
 [tool.yardang.sphinx-rust] viewcode = true 
 ```
-
-<a id="id2"></a>
 
 ### Complete Example
 
@@ -430,8 +346,6 @@ Then in your documentation files, you can use sphinx-rust directives:
 # API Reference  ## Document a Crate  \`\`\`{eval-rst} .. rust:crate:: mylib  \`\`\`  ## Document Individual Items  \`\`\`{eval-rst} .. rust:struct:: mylib::MyStruct  \`\`\`  \`\`\`{eval-rst} .. rust:enum:: mylib::MyEnum  \`\`\`  \`\`\`{eval-rst} .. rust:function:: mylib::my_function  \`\`\` 
 ```
 
-<a id="sphinx-js-integration"></a>
-
 ## Sphinx-JS Integration
 
 Yardang provides integration with [sphinx-js](https://pypi.org/project/sphinx-js/) for documenting JavaScript and TypeScript code. To use this feature, you also need JSDoc or TypeDoc installed:
@@ -441,8 +355,6 @@ Yardang provides integration with [sphinx-js](https://pypi.org/project/sphinx-js
 ```
 
 All sphinx-js configuration is under `[tool.yardang.sphinx-js]`.
-
-<a id="js-source-path"></a>
 
 ### `js-source-path`
 
@@ -458,8 +370,6 @@ Or as a single path:
 [tool.yardang.sphinx-js] js-source-path = "src" 
 ```
 
-<a id="js-language"></a>
-
 ### `js-language`
 
 The language of your source files. Use `"javascript"` (default) or `"typescript"`.
@@ -467,8 +377,6 @@ The language of your source files. Use `"javascript"` (default) or `"typescript"
 ```toml
 [tool.yardang.sphinx-js] js-language = "typescript" 
 ```
-
-<a id="root-for-relative-js-paths"></a>
 
 ### `root-for-relative-js-paths`
 
@@ -478,8 +386,6 @@ The root directory for resolving relative JS entity paths. Required if you have 
 [tool.yardang.sphinx-js] root-for-relative-js-paths = "src" 
 ```
 
-<a id="jsdoc-config-path"></a>
-
 ### `jsdoc-config-path`
 
 Path to a JSDoc configuration file.
@@ -487,8 +393,6 @@ Path to a JSDoc configuration file.
 ```toml
 [tool.yardang.sphinx-js] jsdoc-config-path = "jsdoc.json" 
 ```
-
-<a id="jsdoc-tsconfig-path"></a>
 
 ### `jsdoc-tsconfig-path`
 
@@ -498,8 +402,6 @@ Path to a TypeScript configuration file (for TypeDoc).
 [tool.yardang.sphinx-js] jsdoc-tsconfig-path = "tsconfig.json" 
 ```
 
-<a id="ts-type-bold"></a>
-
 ### `ts-type-bold`
 
 Make TypeScript types bold in the output. Defaults to `false`.
@@ -507,8 +409,6 @@ Make TypeScript types bold in the output. Defaults to `false`.
 ```toml
 [tool.yardang.sphinx-js] ts-type-bold = true 
 ```
-
-<a id="id3"></a>
 
 ### Complete Example
 
@@ -524,8 +424,6 @@ Then in your documentation files, you can use sphinx-js directives:
 # API Reference  ## Functions  \`\`\`{js:autofunction} myFunction \`\`\`  ## Classes  \`\`\`{js:autoclass} MyClass :members: \`\`\`  ## Modules  \`\`\`{js:automodule} myModule \`\`\` 
 ```
 
-<a id="github-wiki-integration"></a>
-
 ## GitHub Wiki Integration
 
 Yardang can generate GitHub Wiki compatible markdown documentation using [sphinx-markdown-builder](https://github.com/liran-funaro/sphinx-markdown-builder). This allows you to publish your documentation to a GitHub Wiki in addition to (or instead of) a static HTML site.
@@ -538,8 +436,6 @@ Wiki output is configured in the `[tool.yardang.wiki]` section:
 [tool.yardang.wiki] enabled = true output-dir = "docs/wiki" generate-sidebar = true generate-footer = true fix-links = true footer-docs-url = "https://your-project.dev" footer-repo-url = "https://github.com/your-org/your-project" markdown-flavor = "github" 
 ```
 
-<a id="enabled"></a>
-
 ### `enabled`
 
 Enable the markdown builder extension. Must be `true` to use `yardang wiki`. Defaults to `false`.
@@ -547,8 +443,6 @@ Enable the markdown builder extension. Must be `true` to use `yardang wiki`. Def
 ```toml
 [tool.yardang.wiki] enabled = true 
 ```
-
-<a id="output-dir"></a>
 
 ### `output-dir`
 
@@ -558,8 +452,6 @@ Output directory for the generated markdown files. Defaults to `"docs/wiki"`.
 [tool.yardang.wiki] output-dir = "docs/wiki" 
 ```
 
-<a id="generate-sidebar"></a>
-
 ### `generate-sidebar`
 
 Generate a `_Sidebar.md` file for wiki navigation. Defaults to `true`.
@@ -567,8 +459,6 @@ Generate a `_Sidebar.md` file for wiki navigation. Defaults to `true`.
 ```toml
 [tool.yardang.wiki] generate-sidebar = true 
 ```
-
-<a id="generate-footer"></a>
 
 ### `generate-footer`
 
@@ -578,8 +468,6 @@ Generate a `_Footer.md` file with links to docs and repo. Defaults to `true`.
 [tool.yardang.wiki] generate-footer = true 
 ```
 
-<a id="fix-links"></a>
-
 ### `fix-links`
 
 Fix internal markdown links for GitHub Wiki compatibility. Defaults to `true`.
@@ -587,8 +475,6 @@ Fix internal markdown links for GitHub Wiki compatibility. Defaults to `true`.
 ```toml
 [tool.yardang.wiki] fix-links = true 
 ```
-
-<a id="footer-docs-url"></a>
 
 ### `footer-docs-url`
 
@@ -598,8 +484,6 @@ URL to the full documentation site (for the footer).
 [tool.yardang.wiki] footer-docs-url = "https://your-project.dev" 
 ```
 
-<a id="footer-repo-url"></a>
-
 ### `footer-repo-url`
 
 URL to the repository (for the footer).
@@ -607,8 +491,6 @@ URL to the repository (for the footer).
 ```toml
 [tool.yardang.wiki] footer-repo-url = "https://github.com/your-org/your-project" 
 ```
-
-<a id="markdown-flavor"></a>
 
 ### `markdown-flavor`
 
@@ -618,8 +500,6 @@ Markdown flavor to use. Set to `"github"` for GitHub-flavored markdown. Defaults
 [tool.yardang.wiki] markdown-flavor = "github" 
 ```
 
-<a id="markdown-anchor-sections"></a>
-
 ### `markdown-anchor-sections`
 
 Add anchors before each section. Defaults to `true`.
@@ -627,8 +507,6 @@ Add anchors before each section. Defaults to `true`.
 ```toml
 [tool.yardang.wiki] markdown-anchor-sections = true 
 ```
-
-<a id="markdown-anchor-signatures"></a>
 
 ### `markdown-anchor-signatures`
 
@@ -638,8 +516,6 @@ Add anchors before each function/class signature. Defaults to `true`.
 [tool.yardang.wiki] markdown-anchor-signatures = true 
 ```
 
-<a id="markdown-bullet"></a>
-
 ### `markdown-bullet`
 
 Bullet character to use for lists. Defaults to `"-"`.
@@ -648,15 +524,11 @@ Bullet character to use for lists. Defaults to `"-"`.
 [tool.yardang.wiki] markdown-bullet = "-" 
 ```
 
-<a id="id4"></a>
-
 ### Complete Example
 
 ```toml
 [tool.yardang] title = "My Project" root = "docs/index.md" pages = ["docs/overview.md", "docs/api.md"]  [tool.yardang.wiki] enabled = true output-dir = "docs/wiki" generate-sidebar = true generate-footer = true footer-docs-url = "https://myproject.dev" footer-repo-url = "https://github.com/myorg/myproject" markdown-flavor = "github" 
 ```
-
-<a id="usage"></a>
 
 ### Usage
 

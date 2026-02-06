@@ -1,10 +1,6 @@
-<a id="calculator-library-rust"></a>
-
 # Calculator Library (Rust)
 
 A simple calculator library demonstrating Rust documentation with sphinx-rust.
-
-<a id="features"></a>
 
 ## Features
 
@@ -13,15 +9,11 @@ A simple calculator library demonstrating Rust documentation with sphinx-rust.
 *   Operation history tracking
 *   Full Rust documentation with examples
 
-<a id="usage"></a>
-
 ## Usage
 
 ```rust
 use calculator::{Calculator, Operation};  fn main() {     let mut calc = Calculator::new();          // Basic operations     let sum = calc.add(5.0, 3.0);     println!("5 + 3 = {}", sum);          let product = calc.multiply(4.0, 7.0);     println!("4 * 7 = {}", product);          // View history     for result in calc.history() {         println!("{}", result);     } } 
 ```
-
-<a id="scientific-calculator"></a>
 
 ## Scientific Calculator
 

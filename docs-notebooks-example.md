@@ -1,5 +1,3 @@
-<a id="example-notebook"></a>
-
 # Example Notebook
 
 This is an example notebook.

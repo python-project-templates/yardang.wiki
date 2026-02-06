@@ -1,4 +1,7 @@
-<div style="display: flex; flex-direction: row; margin-top:50px;">   <a href="https://github.com/python-project-templates/yardang"><img src="https://github.com/python-project-templates/yardang/blob/main/docs/logo.png?raw=true" alt="yardang" width="120"></a>   <h1 style="margin-left: 20px;">yardang</h1> </div> 
+<div style="display: flex; flex-direction: row; margin-top:50px;">
+<a href="https://github.com/python-project-templates/yardang"><img src="https://github.com/python-project-templates/yardang/blob/main/docs/logo.png?raw=true" alt="yardang" width="120"></a>
+<h1 style="margin-left: 20px;">yardang</h1>
+</div> 
 
 [![GitHub](https://img.shields.io/badge/repo-github-181717?logo=github\&logoColor=white)](https://github.com/python-project-templates/yardang) [![Build Status](https://github.com/python-project-templates/yardang/actions/workflows/build.yml/badge.svg?branch=main\&event=push)](https://github.com/python-project-templates/yardang/actions/workflows/build.yml) [![codecov](https://codecov.io/gh/python-project-templates/yardang/branch/main/graph/badge.svg)](https://codecov.io/gh/python-project-templates/yardang) [![License](https://img.shields.io/github/license/python-project-templates/yardang)](https://github.com/python-project-templates/yardang) [![PyPI](https://img.shields.io/pypi/v/yardang.svg)](https://pypi.python.org/pypi/yardang)
 

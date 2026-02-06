@@ -1,7 +1,5 @@
 <a href="https://github.com/python-project-templates/yardang">![yardang](https://github.com/python-project-templates/yardang/blob/main/docs/logo.png?raw=true)</a>
 
-<a id="yardang"></a>
-
 # yardang
 
 [![Build Status](https://github.com/python-project-templates/yardang/actions/workflows/build.yaml/badge.svg?branch=main\&event=push)](https://github.com/python-project-templates/yardang/actions/workflows/build.yaml) [![codecov](https://codecov.io/gh/python-project-templates/yardang/branch/main/graph/badge.svg)](https://codecov.io/gh/python-project-templates/yardang) [![License](https://img.shields.io/github/license/python-project-templates/yardang)](https://github.com/python-project-templates/yardang) [![PyPI](https://img.shields.io/pypi/v/yardang.svg)](https://pypi.python.org/pypi/yardang)
@@ -10,8 +8,6 @@
 
 [`yardang`](https://www.britannica.com/science/yardang) makes building [Sphinx](https://www.sphinx-doc.org/en/master/) easy.
 
-<a id="configuration"></a>
-
 ## Configuration
 
 Here is `yardang`’s own configuration, in `pyproject.toml`
@@ -19,8 +15,6 @@ Here is `yardang`’s own configuration, in `pyproject.toml`
 ```toml
 [tool.yardang] root = "docs/src/home.md" cname = "yardang.python-templates.dev" pages = [     "docs/src/overview.md",     "docs/src/installation.md",     "docs/src/configuration.md", ] use-autoapi = true 
 ```
-
-<a id="installation"></a>
 
 ## Installation
 
@@ -35,8 +29,6 @@ Or from `conda-forge` via `conda`:
 ```bash
 conda install yardang -c conda-forge 
 ```
-
-<a id="github-action"></a>
 
 ## GitHub Action
 

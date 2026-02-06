@@ -1,8 +1,4 @@
-<a id="struct-calculator-scientificcalculator"></a>
-
 # Struct `calculator::ScientificCalculator`
-
-<a id="calculator-ScientificCalculator"></a>
 
 ### pub struct ScientificCalculator(/\* private fields \*/);
 
