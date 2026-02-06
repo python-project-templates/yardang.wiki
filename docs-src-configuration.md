@@ -5,7 +5,10 @@ Configuration for `yardang` is driven from the `pyproject.toml`, either via stan
 Here is `yardang`’s own configuration, in `pyproject.toml`
 
 ```toml
-[tool.yardang] root = "docs/src/home.md" cname = "yardang.python-templates.dev" pages = [     "docs/src/overview.md",     "docs/src/installation.md",     "docs/src/configuration.md", ] use-autoapi = true 
+[tool.yardang] root = "docs/src/home.md" cname = "yardang.python-templates.dev" pages = [
+"docs/src/overview.md",
+"docs/src/installation.md",
+"docs/src/configuration.md", ] use-autoapi = true 
 ```
 
 ## [`name`](https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-project)
@@ -79,7 +82,10 @@ If set, will generate a `CNAME` file for GitHub Pages custom domains.
 Pages to include in the contents tree.
 
 ```toml
-[tool.yardang] pages = [     "docs/src/overview.md",     "docs/src/installation.md",     "docs/src/configuration.md", ] 
+[tool.yardang] pages = [
+"docs/src/overview.md",
+"docs/src/installation.md",
+"docs/src/configuration.md", ] 
 ```
 
 ## `use_autoapi`
@@ -111,7 +117,9 @@ Whether or not to use [Sphinx AutoAPI](https://sphinx-autoapi.readthedocs.io/en/
 Notebooks can be included with:
 
 ````raw
-```{eval-rst} .. toctree::   :maxdepth: 1    ../notebooks/example ``` 
+
+```{eval-rst} .. toctree::   :maxdepth: 1    ../notebooks/example ```
+
 ````
 
 An example follows:
@@ -293,7 +301,8 @@ Here’s a complete example configuration for a C++ project:
 Then in your documentation files, you can use breathe directives:
 
 ```markdown
-# API Reference  ## MyClass  \`\`\`{doxygenclass} MyNamespace::MyClass :members: :protected-members: \`\`\`  ## Functions  \`\`\`{doxygenfunction} MyNamespace::myFunction \`\`\` 
+# API Reference
+## MyClass  \`\`\`{doxygenclass} MyNamespace::MyClass :members: :protected-members: \`\`\`  ## Functions  \`\`\`{doxygenfunction} MyNamespace::myFunction \`\`\` 
 ```
 
 ## Sphinx-Rust Integration
@@ -311,7 +320,9 @@ All sphinx-rust configuration is under `[tool.yardang.sphinx-rust]`.
 A list of paths to Rust crates to document.
 
 ```toml
-[tool.yardang.sphinx-rust] crates = [     "path/to/crate1",     "path/to/crate2", ] 
+[tool.yardang.sphinx-rust] crates = [
+"path/to/crate1",
+"path/to/crate2", ] 
 ```
 
 ### `doc-formats`
@@ -337,13 +348,16 @@ Enable links to the source code for documented items. Defaults to `true`.
 Here’s a complete example configuration for a Rust project:
 
 ```toml
-[tool.yardang] title = "My Rust Library" root = "docs/index.md" pages = ["docs/api.md", "docs/examples.md"] use-autoapi = false  [tool.yardang.sphinx-rust] crates = [     "crates/mylib",     "crates/mylib-utils", ] doc-formats = { mylib = "myst-nb", "mylib-utils" = "restructuredtext" } viewcode = true 
+[tool.yardang] title = "My Rust Library" root = "docs/index.md" pages = ["docs/api.md", "docs/examples.md"] use-autoapi = false  [tool.yardang.sphinx-rust] crates = [
+"crates/mylib",
+"crates/mylib-utils", ] doc-formats = { mylib = "myst-nb", "mylib-utils" = "restructuredtext" } viewcode = true 
 ```
 
 Then in your documentation files, you can use sphinx-rust directives:
 
 ```markdown
-# API Reference  ## Document a Crate  \`\`\`{eval-rst} .. rust:crate:: mylib  \`\`\`  ## Document Individual Items  \`\`\`{eval-rst} .. rust:struct:: mylib::MyStruct  \`\`\`  \`\`\`{eval-rst} .. rust:enum:: mylib::MyEnum  \`\`\`  \`\`\`{eval-rst} .. rust:function:: mylib::my_function  \`\`\` 
+# API Reference
+## Document a Crate  \`\`\`{eval-rst} .. rust:crate:: mylib  \`\`\`  ## Document Individual Items  \`\`\`{eval-rst} .. rust:struct:: mylib::MyStruct  \`\`\`  \`\`\`{eval-rst} .. rust:enum:: mylib::MyEnum  \`\`\`  \`\`\`{eval-rst} .. rust:function:: mylib::my_function  \`\`\` 
 ```
 
 ## Sphinx-JS Integration
@@ -351,7 +365,8 @@ Then in your documentation files, you can use sphinx-rust directives:
 Yardang provides integration with [sphinx-js](https://pypi.org/project/sphinx-js/) for documenting JavaScript and TypeScript code. To use this feature, you also need JSDoc or TypeDoc installed:
 
 ```bash
-# For JavaScript projects npm install jsdoc  # For TypeScript projects npm install typedoc 
+# For JavaScript projects npm install jsdoc
+# For TypeScript projects npm install typedoc 
 ```
 
 All sphinx-js configuration is under `[tool.yardang.sphinx-js]`.
@@ -421,7 +436,8 @@ Here’s a complete example configuration for a TypeScript project:
 Then in your documentation files, you can use sphinx-js directives:
 
 ```markdown
-# API Reference  ## Functions  \`\`\`{js:autofunction} myFunction \`\`\`  ## Classes  \`\`\`{js:autoclass} MyClass :members: \`\`\`  ## Modules  \`\`\`{js:automodule} myModule \`\`\` 
+# API Reference
+## Functions  \`\`\`{js:autofunction} myFunction \`\`\`  ## Classes  \`\`\`{js:autoclass} MyClass :members: \`\`\`  ## Modules  \`\`\`{js:automodule} myModule \`\`\` 
 ```
 
 ## GitHub Wiki Integration
@@ -541,7 +557,8 @@ yardang wiki
 The output will be in the `docs/wiki/` directory (or the configured output directory). To publish to your GitHub Wiki:
 
 ```bash
-# Clone your wiki repository git clone https://github.com/YOUR-ORG/YOUR-REPO.wiki.git  # Copy the generated markdown files cp -r docs/wiki/* YOUR-REPO.wiki/  # Commit and push cd YOUR-REPO.wiki git add . git commit -m "Update wiki documentation" git push 
+# Clone your wiki repository git clone https://github.com/YOUR-ORG/YOUR-REPO.wiki.git
+# Copy the generated markdown files cp -r docs/wiki/* YOUR-REPO.wiki/  # Commit and push cd YOUR-REPO.wiki git add . git commit -m "Update wiki documentation" git push 
 ```
 
 The generated wiki includes:

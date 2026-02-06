@@ -6,6 +6,7 @@ This is an example notebook.
 print("hello world!")
 ```
 
-```myst-ansi
+```myst
+-ansi
 hello world!  
 ```

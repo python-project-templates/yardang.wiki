@@ -13,7 +13,10 @@
 Here is `yardang`’s own configuration, in `pyproject.toml`
 
 ```toml
-[tool.yardang] root = "docs/src/home.md" cname = "yardang.python-templates.dev" pages = [     "docs/src/overview.md",     "docs/src/installation.md",     "docs/src/configuration.md", ] use-autoapi = true 
+[tool.yardang] root = "docs/src/home.md" cname = "yardang.python-templates.dev" pages = [
+"docs/src/overview.md",
+"docs/src/installation.md",
+"docs/src/configuration.md", ] use-autoapi = true 
 ```
 
 ## Installation
@@ -35,7 +38,16 @@ conda install yardang -c conda-forge
 A convenient [github action](https://github.com/actions-ext/yardang) is provided to publish documentation automatically in CI.
 
 ```yaml
-name: Docs on:   push:     branches: ["main"]     tags: ["v*"]   workflow_dispatch: permissions:     contents: write jobs:   docs:     runs-on: ubuntu-latest     steps:       - uses: actions-ext/yardang@main         with:           token: ${{ secrets.GITHUB_TOKEN }} 
+name: Docs on:   push:
+branches: ["main"]
+tags: ["v*"]
+workflow_dispatch: permissions:
+contents: write jobs:   docs:
+runs-on: ubuntu-latest
+steps:
+- uses: actions-ext/yardang@main
+with:
+token: ${{ secrets.GITHUB_TOKEN }} 
 ```
 
 #### NOTE

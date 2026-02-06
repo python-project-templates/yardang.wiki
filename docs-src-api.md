@@ -46,13 +46,19 @@ Configuration is read from the `[tool.yardang]` section of pyproject.toml by def
 Basic usage with sphinx-build:
 
 ```default
-from yardang import generate_docs_configuration  with generate_docs_configuration() as config_dir:     subprocess.run(["sphinx-build", "-c", config_dir, ".", "docs/html"])
+from yardang import generate_docs_configuration
+with generate_docs_configuration() as config_dir:
+subprocess.run(["sphinx-build", "-c", config_dir, ".", "docs/html"])
 ```
 
 With custom arguments callback:
 
 ```default
-def customize(args):     args["html_theme_options"]["sidebar_hide_name"] = True     return args  with generate_docs_configuration(adjust_arguments=customize) as config_dir:     # build docs...
+def customize(args):
+args["html_theme_options"]["sidebar_hide_name"] = True
+return args
+with generate_docs_configuration(adjust_arguments=customize) as config_dir:
+# build docs...
 ```
 
 #### NOTE
@@ -117,7 +123,8 @@ For each project in breathe\_projects, checks if the XML output directory exists
 ### Example
 
 ```pycon
->>> results = run_doxygen_if_needed({"mylib": "docs/xml"}) >>> if results.get("mylib"): ...     print("Doxygen ran successfully")
+>>> results = run_doxygen_if_needed({"mylib": "docs/xml"}) >>> if results.get("mylib"): ...
+print("Doxygen ran successfully")
 ```
 
 ### yardang.cli
