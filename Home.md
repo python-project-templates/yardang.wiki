@@ -13,10 +13,14 @@
 Here is `yardang`’s own configuration, in `pyproject.toml`
 
 ```toml
-[tool.yardang] root = "docs/src/home.md" cname = "yardang.python-templates.dev" pages = [
+[tool.yardang]
+root = "docs/src/home.md"
+cname = "yardang.python-templates.dev"
+pages = [
 "docs/src/overview.md",
 "docs/src/installation.md",
-"docs/src/configuration.md", ] use-autoapi = true 
+"docs/src/configuration.md", ]
+use-autoapi = true 
 ```
 
 ## Installation

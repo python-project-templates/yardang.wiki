@@ -4,9 +4,11 @@
 
 ### yardang.build
 
-### yardang.build.generate\_docs\_configuration(
+### `yardang.build.generate_docs_configuration()`
 
-    \*,
+```python
+yardang.build.generate_docs_configuration(
+    *,
     project: str = '',
     title: str = '',
     module: str = '',
@@ -27,8 +29,8 @@
     previous_versions: bool | None = False,
     adjust_arguments: Callable = None,
     adjust_template: Callable = None
-
 )
+```
 
 Generate Sphinx documentation configuration from pyproject.toml.
 
@@ -75,7 +77,9 @@ Basic usage with sphinx-build:
 ```default
 from yardang import generate_docs_configuration
 with generate_docs_configuration() as config_dir:
-subprocess.run(["sphinx-build", "-c", config_dir, ".", "docs/html"])
+subprocess.run(["sphinx-build",
+"-c", config_dir, ".",
+"docs/html"])
 ```
 
 With custom arguments callback:
@@ -88,7 +92,7 @@ with generate_docs_configuration(adjust_arguments=customize) as config_dir:
 # build docs...
 ```
 
-> **NOTE**
+> \[!NOTE]
 > Breathe/Doxygen configuration is loaded from `[tool.yardang.breathe]` with the following options:
 
 *   `projects`: Dict mapping project names to Doxygen XML directories
@@ -99,9 +103,11 @@ with generate_docs_configuration(adjust_arguments=customize) as config_dir:
 *   `show-include`: Show #include directives (default: True)
 *   `use-project-refids`: Prefix refids with project name (default: True)
 
-### yardang.build.generate\_wiki\_configuration(
+### `yardang.build.generate_wiki_configuration()`
 
-    \*,
+```python
+yardang.build.generate_wiki_configuration(
+    *,
     project: str = '',
     title: str = '',
     module: str = '',
@@ -122,8 +128,8 @@ with generate_docs_configuration(adjust_arguments=customize) as config_dir:
     previous_versions: bool | None = False,
     adjust_arguments: Callable = None,
     adjust_template: Callable = None
-
 )
+```
 
 Generate Sphinx configuration for GitHub Wiki markdown output.
 
@@ -158,40 +164,44 @@ This adds the sphinx\_markdown\_builder extension and sets appropriate options f
 *   *tuple*:   (config\_dir, wiki\_args) where config\_dir is the path to the directory
     : containing the generated conf.py file, and wiki\_args is a dict with wiki configuration for post-processing.
 
-### yardang.build.run\_doxygen\_if\_needed(
+### `yardang.build.run_doxygen_if_needed()`
 
+````python
+yardang.build.run_doxygen_if_needed(
     breathe_projects: Dict[str, str],
-    \*,
+    *,
     force: bool = False,
     quiet: bool = False
-
-) → Dict\[str, bool]
+)
+``` → Dict[str, bool]
 
 Run doxygen for breathe projects if needed.
 
-For each project in breathe\_projects, checks if the XML output directory exists. If not, attempts to find a Doxyfile in the parent directory and runs doxygen to generate the XML.
+For each project in breathe_projects, checks if the XML output directory exists. If not, attempts to find a Doxyfile in the parent directory and runs doxygen to generate the XML.
+
 
 **Parameters:**
-
-*   **breathe\_projects** – Dict mapping project names to XML output directories.
-*   **force** – If True, run doxygen even if XML directory already exists.
-*   **quiet** – If True, suppress doxygen output.
+  - **breathe_projects** – Dict mapping project names to XML output directories.
+  - **force** – If True, run doxygen even if XML directory already exists.
+  - **quiet** – If True, suppress doxygen output.
 
 **Returns:**
-Dict mapping project names to whether doxygen was run successfully. Returns empty dict if doxygen is not installed.
+  Dict mapping project names to whether doxygen was run successfully. Returns empty dict if doxygen is not installed.
 
 ### Example
 
 ```pycon
 >>> results = run_doxygen_if_needed({"mylib": "docs/xml"}) >>> if results.get("mylib"): ...
 print("Doxygen ran successfully")
-```
+````
 
 ### yardang.cli
 
-### yardang.cli.build(
+### `yardang.cli.build()`
 
-    \*,
+```python
+yardang.cli.build(
+    *,
     quiet: bool = False,
     debug: bool = False,
     pdb: bool = False,
@@ -212,16 +222,18 @@ print("Doxygen ran successfully")
     custom_js: Path | None = None,
     config_base: str | None = 'tool.yardang',
     previous_versions: bool | None = False
-
 )
+```
 
 ### yardang.cli.debug()
 
 ### yardang.cli.main()
 
-### yardang.cli.wiki(
+### `yardang.cli.wiki()`
 
-    \*,
+```python
+yardang.cli.wiki(
+    *,
     quiet: bool = False,
     debug: bool = False,
     pdb: bool = False,
@@ -244,8 +256,8 @@ print("Doxygen ran successfully")
     previous_versions: bool | None = False,
     output_dir: str | None = None,
     skip_postprocess: bool = False
-
 )
+```
 
 Generate GitHub Wiki compatible markdown documentation.
 
@@ -277,7 +289,7 @@ Example usage:
 [calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc); double result = [calc](#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
 ```
 
-> **NOTE**
+> \[!NOTE]
 > This is a thread-safe implementation.
 
 Subclassed by [calc::ScientificCalculator](api#calculatorclasscalc_1_1_scientific_calculator)
@@ -298,7 +310,7 @@ Destructor.
 
 Add two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [subtract()](api#calculatorclasscalc_1_1_calculator_1a8a1a4353a488ca5a8e26e967df402b6c)
 
 **Parameters:**
@@ -313,7 +325,7 @@ The sum of a and b.
 
 Subtract two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [add()](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)
 
 **Parameters:**
@@ -328,7 +340,7 @@ The difference (a - b).
 
 Multiply two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [divide()](api#calculatorclasscalc_1_1_calculator_1af2da2c13c4da6cffa5b1752ab581e606)
 
 **Parameters:**
@@ -343,10 +355,10 @@ The product of a and b.
 
 Divide two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [multiply()](api#calculatorclasscalc_1_1_calculator_1a530db79a3c237b4ef5721b601e8e5ae4)
 
-> **WARNING**
+> \[!WARNING]
 > Division by zero will throw an exception.
 
 **Parameters:**
@@ -538,7 +550,7 @@ Example usage:
 [calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc); double result = [calc](#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
 ```
 
-> **NOTE**
+> \[!NOTE]
 > This is a thread-safe implementation.
 
 Subclassed by [calc::ScientificCalculator](api#calculatorclasscalc_1_1_scientific_calculator)
@@ -559,7 +571,7 @@ Destructor.
 
 Add two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [subtract()](api#calculatorclasscalc_1_1_calculator_1a8a1a4353a488ca5a8e26e967df402b6c)
 
 **Parameters:**
@@ -574,7 +586,7 @@ The sum of a and b.
 
 Subtract two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [add()](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)
 
 **Parameters:**
@@ -589,7 +601,7 @@ The difference (a - b).
 
 Multiply two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [divide()](api#calculatorclasscalc_1_1_calculator_1af2da2c13c4da6cffa5b1752ab581e606)
 
 **Parameters:**
@@ -604,10 +616,10 @@ The product of a and b.
 
 Divide two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [multiply()](api#calculatorclasscalc_1_1_calculator_1a530db79a3c237b4ef5721b601e8e5ae4)
 
-> **WARNING**
+> \[!WARNING]
 > Division by zero will throw an exception.
 
 **Parameters:**

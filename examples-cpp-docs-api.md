@@ -16,7 +16,7 @@ Example usage:
 [calc::Calculator](#calculatorclasscalc_1_1_calculator) [calc](api#calculatornamespacecalc); double result = [calc](api#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
 ```
 
-> **NOTE**
+> \[!NOTE]
 > This is a thread-safe implementation.
 
 Subclassed by [calc::ScientificCalculator](#calculatorclasscalc_1_1_scientific_calculator)
@@ -37,7 +37,7 @@ Destructor.
 
 Add two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [subtract()](#calculatorclasscalc_1_1_calculator_1a8a1a4353a488ca5a8e26e967df402b6c)
 
 **Parameters:**
@@ -52,7 +52,7 @@ The sum of a and b.
 
 Subtract two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [add()](#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)
 
 **Parameters:**
@@ -67,7 +67,7 @@ The difference (a - b).
 
 Multiply two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [divide()](#calculatorclasscalc_1_1_calculator_1af2da2c13c4da6cffa5b1752ab581e606)
 
 **Parameters:**
@@ -82,10 +82,10 @@ The product of a and b.
 
 Divide two numbers.
 
-> **SEE ALSO**
+> \[!TIP]
 > [multiply()](#calculatorclasscalc_1_1_calculator_1a530db79a3c237b4ef5721b601e8e5ae4)
 
-> **WARNING**
+> \[!WARNING]
 > Division by zero will throw an exception.
 
 **Parameters:**

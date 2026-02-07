@@ -28,7 +28,8 @@ The goal of this project is to make it as easy as possible to use Sphinx. The fo
 name: Docs on:   push:
 branches: ["main"]
 tags: ["v*"]
-paths-ignore: ["LICENSE", "README.md"] permissions:
+paths-ignore: ["LICENSE",
+"README.md"] permissions:
 contents: write jobs:   docs:
 runs-on: ubuntu-latest
 steps:
