@@ -4,7 +4,31 @@
 
 ### yardang.build
 
-### yardang.build.generate\_docs\_configuration(\*, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List | None = None, use\_autoapi: bool | None = None, autoapi\_ignore: List | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str = 'tool.yardang', previous\_versions: bool | None = False, adjust\_arguments: Callable = None, adjust\_template: Callable = None)
+### yardang.build.generate\_docs\_configuration(
+
+    \*,
+    project: str = '',
+    title: str = '',
+    module: str = '',
+    description: str = '',
+    author: str = '',
+    copyright: str = '',
+    version: str = '',
+    theme: str = 'furo',
+    docs_root: str = '',
+    root: str = '',
+    cname: str = '',
+    pages: List | None = None,
+    use_autoapi: bool | None = None,
+    autoapi_ignore: List | None = None,
+    custom_css: Path | None = None,
+    custom_js: Path | None = None,
+    config_base: str = 'tool.yardang',
+    previous_versions: bool | None = False,
+    adjust_arguments: Callable = None,
+    adjust_template: Callable = None
+
+)
 
 Generate Sphinx documentation configuration from pyproject.toml.
 
@@ -12,34 +36,37 @@ A context manager that creates a temporary Sphinx configuration (conf.py) based 
 
 Configuration is read from the `[tool.yardang]` section of pyproject.toml by default, with breathe/doxygen settings in `[tool.yardang.breathe]`.
 
-*   **Parameters:**
-    *   **project** – Project name. Falls back to `[project].name` or directory name.
-    *   **title** – Documentation title. Falls back to `[tool.yardang].title` or project name.
-    *   **module** – Python module name for autoapi. Falls back to project name with hyphens replaced by underscores.
-    *   **description** – Project description for metadata.
-    *   **author** – Author name. Falls back to first entry in `[project].authors`.
-    *   **copyright** – Copyright string. Falls back to author name.
-    *   **version** – Version string. Falls back to `[project].version`.
-    *   **theme** – Sphinx theme name. Defaults to `"furo"`.
-    *   **docs\_root** – Base URL for hosted documentation. Used for canonical URLs.
-    *   **root** – Path to README or index file to use as documentation root.
-    *   **cname** – Custom domain name for GitHub Pages CNAME file.
-    *   **pages** – List of page paths to include in the toctree.
-    *   **use\_autoapi** – Whether to use sphinx-autoapi for Python API docs. Defaults to `None` (auto-detect).
-    *   **custom\_css** – Path to custom CSS file. Defaults to bundled custom.css.
-    *   **custom\_js** – Path to custom JavaScript file. Defaults to bundled custom.js.
-    *   **config\_base** – Base key in pyproject.toml for configuration. Defaults to `"tool.yardang"`.
-    *   **previous\_versions** – Whether to generate previous versions documentation.
-    *   **adjust\_arguments** – Callback to modify template arguments before rendering. Receives the args dict and should return the modified dict.
-    *   **adjust\_template** – Callback to modify the Jinja2 template before rendering. Receives the template and should return the modified template.
-*   **Yields:**
-    *str* –
+**Parameters:**
 
-    Path to directory containing the generated conf.py file,
+*   **project** – Project name. Falls back to `[project].name` or directory name.
+*   **title** – Documentation title. Falls back to `[tool.yardang].title` or project name.
+*   **module** – Python module name for autoapi. Falls back to project name with hyphens replaced by underscores.
+*   **description** – Project description for metadata.
+*   **author** – Author name. Falls back to first entry in `[project].authors`.
+*   **copyright** – Copyright string. Falls back to author name.
+*   **version** – Version string. Falls back to `[project].version`.
+*   **theme** – Sphinx theme name. Defaults to `"furo"`.
+*   **docs\_root** – Base URL for hosted documentation. Used for canonical URLs.
+*   **root** – Path to README or index file to use as documentation root.
+*   **cname** – Custom domain name for GitHub Pages CNAME file.
+*   **pages** – List of page paths to include in the toctree.
+*   **use\_autoapi** – Whether to use sphinx-autoapi for Python API docs. Defaults to `None` (auto-detect).
+*   **custom\_css** – Path to custom CSS file. Defaults to bundled custom.css.
+*   **custom\_js** – Path to custom JavaScript file. Defaults to bundled custom.js.
+*   **config\_base** – Base key in pyproject.toml for configuration. Defaults to `"tool.yardang"`.
+*   **previous\_versions** – Whether to generate previous versions documentation.
+*   **adjust\_arguments** – Callback to modify template arguments before rendering. Receives the args dict and should return the modified dict.
+*   **adjust\_template** – Callback to modify the Jinja2 template before rendering. Receives the template and should return the modified template.
+
+**Yields:**
+
+*   *str*:   Path to directory containing the generated conf.py file,
     : or the current directory if conf.py already exists.
-*   **Raises:**
-    *   **FileNotFoundError** – If custom\_css or custom\_js paths don’t exist.
-    *   **toml.TomlDecodeError** – If pyproject.toml is malformed.
+
+**Raises:**
+
+*   **FileNotFoundError** – If custom\_css or custom\_js paths don’t exist.
+*   **toml.TomlDecodeError** – If pyproject.toml is malformed.
 
 ### Example
 
@@ -61,9 +88,8 @@ with generate_docs_configuration(adjust_arguments=customize) as config_dir:
 # build docs...
 ```
 
-#### NOTE
-
-Breathe/Doxygen configuration is loaded from `[tool.yardang.breathe]` with the following options:
+> **NOTE**
+> Breathe/Doxygen configuration is loaded from `[tool.yardang.breathe]` with the following options:
 
 *   `projects`: Dict mapping project names to Doxygen XML directories
 *   `default-project`: Default project for breathe directives
@@ -73,7 +99,31 @@ Breathe/Doxygen configuration is loaded from `[tool.yardang.breathe]` with the f
 *   `show-include`: Show #include directives (default: True)
 *   `use-project-refids`: Prefix refids with project name (default: True)
 
-### yardang.build.generate\_wiki\_configuration(\*, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List | None = None, use\_autoapi: bool | None = None, autoapi\_ignore: List | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str = 'tool.yardang', previous\_versions: bool | None = False, adjust\_arguments: Callable = None, adjust\_template: Callable = None)
+### yardang.build.generate\_wiki\_configuration(
+
+    \*,
+    project: str = '',
+    title: str = '',
+    module: str = '',
+    description: str = '',
+    author: str = '',
+    copyright: str = '',
+    version: str = '',
+    theme: str = 'furo',
+    docs_root: str = '',
+    root: str = '',
+    cname: str = '',
+    pages: List | None = None,
+    use_autoapi: bool | None = None,
+    autoapi_ignore: List | None = None,
+    custom_css: Path | None = None,
+    custom_js: Path | None = None,
+    config_base: str = 'tool.yardang',
+    previous_versions: bool | None = False,
+    adjust_arguments: Callable = None,
+    adjust_template: Callable = None
+
+)
 
 Generate Sphinx configuration for GitHub Wiki markdown output.
 
@@ -81,44 +131,54 @@ A context manager similar to generate\_docs\_configuration, but configured for b
 
 This adds the sphinx\_markdown\_builder extension and sets appropriate options for GitHub-flavored markdown output.
 
-*   **Parameters:**
-    *   **project** – Project name. Falls back to `[project].name` or directory name.
-    *   **title** – Documentation title. Falls back to `[tool.yardang].title` or project name.
-    *   **module** – Python module name for autoapi. Falls back to project name with hyphens replaced by underscores.
-    *   **description** – Project description for metadata.
-    *   **author** – Author name. Falls back to first entry in `[project].authors`.
-    *   **copyright** – Copyright string. Falls back to author name.
-    *   **version** – Version string. Falls back to `[project].version`.
-    *   **theme** – Sphinx theme name. Defaults to `"furo"`.
-    *   **docs\_root** – Base URL for hosted documentation. Used for canonical URLs.
-    *   **root** – Path to README or index file to use as documentation root.
-    *   **cname** – Custom domain name for GitHub Pages CNAME file.
-    *   **pages** – List of page paths to include in the toctree.
-    *   **use\_autoapi** – Whether to use sphinx-autoapi for Python API docs.
-    *   **custom\_css** – Path to custom CSS file.
-    *   **custom\_js** – Path to custom JavaScript file.
-    *   **config\_base** – Base key in pyproject.toml for configuration.
-    *   **previous\_versions** – Whether to generate previous versions documentation.
-    *   **adjust\_arguments** – Callback to modify template arguments before rendering.
-    *   **adjust\_template** – Callback to modify the Jinja2 template before rendering.
-*   **Yields:**
-    *tuple* –
+**Parameters:**
 
-    (config\_dir, wiki\_args) where config\_dir is the path to the directory
+*   **project** – Project name. Falls back to `[project].name` or directory name.
+*   **title** – Documentation title. Falls back to `[tool.yardang].title` or project name.
+*   **module** – Python module name for autoapi. Falls back to project name with hyphens replaced by underscores.
+*   **description** – Project description for metadata.
+*   **author** – Author name. Falls back to first entry in `[project].authors`.
+*   **copyright** – Copyright string. Falls back to author name.
+*   **version** – Version string. Falls back to `[project].version`.
+*   **theme** – Sphinx theme name. Defaults to `"furo"`.
+*   **docs\_root** – Base URL for hosted documentation. Used for canonical URLs.
+*   **root** – Path to README or index file to use as documentation root.
+*   **cname** – Custom domain name for GitHub Pages CNAME file.
+*   **pages** – List of page paths to include in the toctree.
+*   **use\_autoapi** – Whether to use sphinx-autoapi for Python API docs.
+*   **custom\_css** – Path to custom CSS file.
+*   **custom\_js** – Path to custom JavaScript file.
+*   **config\_base** – Base key in pyproject.toml for configuration.
+*   **previous\_versions** – Whether to generate previous versions documentation.
+*   **adjust\_arguments** – Callback to modify template arguments before rendering.
+*   **adjust\_template** – Callback to modify the Jinja2 template before rendering.
+
+**Yields:**
+
+*   *tuple*:   (config\_dir, wiki\_args) where config\_dir is the path to the directory
     : containing the generated conf.py file, and wiki\_args is a dict with wiki configuration for post-processing.
 
-### yardang.build.run\_doxygen\_if\_needed(breathe\_projects: Dict\[str, str], \*, force: bool = False, quiet: bool = False) → Dict\[str, bool]
+### yardang.build.run\_doxygen\_if\_needed(
+
+    breathe_projects: Dict[str, str],
+    \*,
+    force: bool = False,
+    quiet: bool = False
+
+) → Dict\[str, bool]
 
 Run doxygen for breathe projects if needed.
 
 For each project in breathe\_projects, checks if the XML output directory exists. If not, attempts to find a Doxyfile in the parent directory and runs doxygen to generate the XML.
 
-*   **Parameters:**
-    *   **breathe\_projects** – Dict mapping project names to XML output directories.
-    *   **force** – If True, run doxygen even if XML directory already exists.
-    *   **quiet** – If True, suppress doxygen output.
-*   **Returns:**
-    Dict mapping project names to whether doxygen was run successfully. Returns empty dict if doxygen is not installed.
+**Parameters:**
+
+*   **breathe\_projects** – Dict mapping project names to XML output directories.
+*   **force** – If True, run doxygen even if XML directory already exists.
+*   **quiet** – If True, suppress doxygen output.
+
+**Returns:**
+Dict mapping project names to whether doxygen was run successfully. Returns empty dict if doxygen is not installed.
 
 ### Example
 
@@ -129,13 +189,63 @@ print("Doxygen ran successfully")
 
 ### yardang.cli
 
-### yardang.cli.build(\*, quiet: bool = False, debug: bool = False, pdb: bool = False, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List\[Path] | None = None, use\_autoapi: bool | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str | None = 'tool.yardang', previous\_versions: bool | None = False)
+### yardang.cli.build(
+
+    \*,
+    quiet: bool = False,
+    debug: bool = False,
+    pdb: bool = False,
+    project: str = '',
+    title: str = '',
+    module: str = '',
+    description: str = '',
+    author: str = '',
+    copyright: str = '',
+    version: str = '',
+    theme: str = 'furo',
+    docs_root: str = '',
+    root: str = '',
+    cname: str = '',
+    pages: List[Path] | None = None,
+    use_autoapi: bool | None = None,
+    custom_css: Path | None = None,
+    custom_js: Path | None = None,
+    config_base: str | None = 'tool.yardang',
+    previous_versions: bool | None = False
+
+)
 
 ### yardang.cli.debug()
 
 ### yardang.cli.main()
 
-### yardang.cli.wiki(\*, quiet: bool = False, debug: bool = False, pdb: bool = False, project: str = '', title: str = '', module: str = '', description: str = '', author: str = '', copyright: str = '', version: str = '', theme: str = 'furo', docs\_root: str = '', root: str = '', cname: str = '', pages: List\[Path] | None = None, use\_autoapi: bool | None = None, custom\_css: Path | None = None, custom\_js: Path | None = None, config\_base: str | None = 'tool.yardang', previous\_versions: bool | None = False, output\_dir: str | None = None, skip\_postprocess: bool = False)
+### yardang.cli.wiki(
+
+    \*,
+    quiet: bool = False,
+    debug: bool = False,
+    pdb: bool = False,
+    project: str = '',
+    title: str = '',
+    module: str = '',
+    description: str = '',
+    author: str = '',
+    copyright: str = '',
+    version: str = '',
+    theme: str = 'furo',
+    docs_root: str = '',
+    root: str = '',
+    cname: str = '',
+    pages: List[Path] | None = None,
+    use_autoapi: bool | None = None,
+    custom_css: Path | None = None,
+    custom_js: Path | None = None,
+    config_base: str | None = 'tool.yardang',
+    previous_versions: bool | None = False,
+    output_dir: str | None = None,
+    skip_postprocess: bool = False
+
+)
 
 Generate GitHub Wiki compatible markdown documentation.
 
@@ -167,9 +277,8 @@ Example usage:
 [calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc); double result = [calc](#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
 ```
 
-#### NOTE
-
-This is a thread-safe implementation.
+> **NOTE**
+> This is a thread-safe implementation.
 
 Subclassed by [calc::ScientificCalculator](api#calculatorclasscalc_1_1_scientific_calculator)
 
@@ -189,70 +298,74 @@ Destructor.
 
 Add two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [subtract()](api#calculatorclasscalc_1_1_calculator_1a8a1a4353a488ca5a8e26e967df402b6c)
 
-[subtract()](api#calculatorclasscalc_1_1_calculator_1a8a1a4353a488ca5a8e26e967df402b6c)
+**Parameters:**
 
-*   **Parameters:**
-    *   **a** – The first operand.
-    *   **b** – The second operand.
-*   **Returns:**
-    The sum of a and b.
+*   **a** – The first operand.
+*   **b** – The second operand.
+
+**Returns:**
+The sum of a and b.
 
 ### double subtract(double a, double b)
 
 Subtract two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [add()](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)
 
-[add()](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)
+**Parameters:**
 
-*   **Parameters:**
-    *   **a** – The minuend.
-    *   **b** – The subtrahend.
-*   **Returns:**
-    The difference (a - b).
+*   **a** – The minuend.
+*   **b** – The subtrahend.
+
+**Returns:**
+The difference (a - b).
 
 ### double multiply(double a, double b)
 
 Multiply two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [divide()](api#calculatorclasscalc_1_1_calculator_1af2da2c13c4da6cffa5b1752ab581e606)
 
-[divide()](api#calculatorclasscalc_1_1_calculator_1af2da2c13c4da6cffa5b1752ab581e606)
+**Parameters:**
 
-*   **Parameters:**
-    *   **a** – The first factor.
-    *   **b** – The second factor.
-*   **Returns:**
-    The product of a and b.
+*   **a** – The first factor.
+*   **b** – The second factor.
+
+**Returns:**
+The product of a and b.
 
 ### double divide(double a, double b)
 
 Divide two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [multiply()](api#calculatorclasscalc_1_1_calculator_1a530db79a3c237b4ef5721b601e8e5ae4)
 
-[multiply()](api#calculatorclasscalc_1_1_calculator_1a530db79a3c237b4ef5721b601e8e5ae4)
+> **WARNING**
+> Division by zero will throw an exception.
 
-#### WARNING
+**Parameters:**
 
-Division by zero will throw an exception.
+*   **a** – The dividend.
+*   **b** – The divisor.
 
-*   **Parameters:**
-    *   **a** – The dividend.
-    *   **b** – The divisor.
-*   **Throws:**
-    – if b is zero.
-*   **Returns:**
-    The quotient (a / b).
+**Throws:**
+– if b is zero.
+
+**Returns:**
+The quotient (a / b).
 
 ### [std](#_CPPv4St)::vector<[OperationResult](#_CPPv4N4calc15OperationResultE)> getHistory() const
 
 Get the history of all operations.
 
-*   **Returns:**
-    A vector containing all operation results.
+**Returns:**
+A vector containing all operation results.
 
 ### void clearHistory()
 
@@ -262,8 +375,8 @@ Clear the operation history.
 
 Get the number of operations performed.
 
-*   **Returns:**
-    The count of operations in history.
+**Returns:**
+The count of operations in history.
 
 ### Protected Functions
 
@@ -271,8 +384,7 @@ Get the number of operations performed.
 
 Record an operation in the history.
 
-*   **Parameters:**
-    **result** – The result to record.
+*   \*\*Parameters:\*- **result**: The result to record.
 
 ### Private Members
 
@@ -314,22 +426,25 @@ This class inherits from [Calculator](api#calculatorclasscalc_1_1_calculator) an
 
 Calculate the power of a number.
 
-*   **Parameters:**
-    *   **base** – The base number.
-    *   **exponent** – The exponent.
-*   **Returns:**
-    base raised to the power of exponent.
+**Parameters:**
+
+*   **base** – The base number.
+*   **exponent** – The exponent.
+
+**Returns:**
+base raised to the power of exponent.
 
 ### double squareRoot(double value)
 
 Calculate the square root of a number.
 
-*   **Parameters:**
-    **value** – The number to find the square root of.
-*   **Throws:**
-    – if value is negative.
-*   **Returns:**
-    The square root of value.
+*   \*\*Parameters:\*- **value**: The number to find the square root of.
+
+**Throws:**
+– if value is negative.
+
+**Returns:**
+The square root of value.
 
 ### namespace calc
 
@@ -371,11 +486,13 @@ Division operation.
 
 A helper function to format a number as a string.
 
-*   **Parameters:**
-    *   **value** – The number to format.
-    *   **precision** – The number of decimal places.
-*   **Returns:**
-    A formatted string representation.
+**Parameters:**
+
+*   **value** – The number to format.
+*   **precision** – The number of decimal places.
+
+**Returns:**
+A formatted string representation.
 
 ### namespace std
 
@@ -421,9 +538,8 @@ Example usage:
 [calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc); double result = [calc](#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
 ```
 
-#### NOTE
-
-This is a thread-safe implementation.
+> **NOTE**
+> This is a thread-safe implementation.
 
 Subclassed by [calc::ScientificCalculator](api#calculatorclasscalc_1_1_scientific_calculator)
 
@@ -443,70 +559,74 @@ Destructor.
 
 Add two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [subtract()](api#calculatorclasscalc_1_1_calculator_1a8a1a4353a488ca5a8e26e967df402b6c)
 
-[subtract()](api#calculatorclasscalc_1_1_calculator_1a8a1a4353a488ca5a8e26e967df402b6c)
+**Parameters:**
 
-*   **Parameters:**
-    *   **a** – The first operand.
-    *   **b** – The second operand.
-*   **Returns:**
-    The sum of a and b.
+*   **a** – The first operand.
+*   **b** – The second operand.
+
+**Returns:**
+The sum of a and b.
 
 ### double subtract(double a, double b)
 
 Subtract two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [add()](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)
 
-[add()](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)
+**Parameters:**
 
-*   **Parameters:**
-    *   **a** – The minuend.
-    *   **b** – The subtrahend.
-*   **Returns:**
-    The difference (a - b).
+*   **a** – The minuend.
+*   **b** – The subtrahend.
+
+**Returns:**
+The difference (a - b).
 
 ### double multiply(double a, double b)
 
 Multiply two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [divide()](api#calculatorclasscalc_1_1_calculator_1af2da2c13c4da6cffa5b1752ab581e606)
 
-[divide()](api#calculatorclasscalc_1_1_calculator_1af2da2c13c4da6cffa5b1752ab581e606)
+**Parameters:**
 
-*   **Parameters:**
-    *   **a** – The first factor.
-    *   **b** – The second factor.
-*   **Returns:**
-    The product of a and b.
+*   **a** – The first factor.
+*   **b** – The second factor.
+
+**Returns:**
+The product of a and b.
 
 ### double divide(double a, double b)
 
 Divide two numbers.
 
-#### SEE ALSO
+> **SEE ALSO**
+> [multiply()](api#calculatorclasscalc_1_1_calculator_1a530db79a3c237b4ef5721b601e8e5ae4)
 
-[multiply()](api#calculatorclasscalc_1_1_calculator_1a530db79a3c237b4ef5721b601e8e5ae4)
+> **WARNING**
+> Division by zero will throw an exception.
 
-#### WARNING
+**Parameters:**
 
-Division by zero will throw an exception.
+*   **a** – The dividend.
+*   **b** – The divisor.
 
-*   **Parameters:**
-    *   **a** – The dividend.
-    *   **b** – The divisor.
-*   **Throws:**
-    – if b is zero.
-*   **Returns:**
-    The quotient (a / b).
+**Throws:**
+– if b is zero.
+
+**Returns:**
+The quotient (a / b).
 
 ### [std](#_CPPv4St)::vector<[OperationResult](#_CPPv4N4calc15OperationResultE)> getHistory() const
 
 Get the history of all operations.
 
-*   **Returns:**
-    A vector containing all operation results.
+**Returns:**
+A vector containing all operation results.
 
 ### void clearHistory()
 
@@ -516,8 +636,8 @@ Clear the operation history.
 
 Get the number of operations performed.
 
-*   **Returns:**
-    The count of operations in history.
+**Returns:**
+The count of operations in history.
 
 ### class ScientificCalculator : public [calc](#_CPPv44calc)::[Calculator](#_CPPv4N4calc10CalculatorE)
 
@@ -531,22 +651,25 @@ This class inherits from [Calculator](api#calculatorclasscalc_1_1_calculator) an
 
 Calculate the power of a number.
 
-*   **Parameters:**
-    *   **base** – The base number.
-    *   **exponent** – The exponent.
-*   **Returns:**
-    base raised to the power of exponent.
+**Parameters:**
+
+*   **base** – The base number.
+*   **exponent** – The exponent.
+
+**Returns:**
+base raised to the power of exponent.
 
 ### double squareRoot(double value)
 
 Calculate the square root of a number.
 
-*   **Parameters:**
-    **value** – The number to find the square root of.
-*   **Throws:**
-    – if value is negative.
-*   **Returns:**
-    The square root of value.
+*   \*\*Parameters:\*- **value**: The number to find the square root of.
+
+**Throws:**
+– if value is negative.
+
+**Returns:**
+The square root of value.
 
 ## Rust Example
 
@@ -628,43 +751,54 @@ Use `js:autofunction` to document individual functions:
 
 Adds two numbers together.
 
-*   **Arguments:**
-    *   **a** (**number**) – The first number.
-    *   **b** (**number**) – The second number.
-*   **Returns:**
-    **number** – The sum of a and b.
+**Arguments:**
+
+*   **a** (**number**) – The first number.
+*   **b** (**number**) – The second number.
+
+<!---->
+
+*   \*\*Returns:\*- **number**: The sum of a and b.
 
 ### *static* subtract(a, b)
 
 Subtracts the second number from the first.
 
-*   **Arguments:**
-    *   **a** (**number**) – The number to subtract from.
-    *   **b** (**number**) – The number to subtract.
-*   **Returns:**
-    **number** – The difference of a and b.
+**Arguments:**
+
+*   **a** (**number**) – The number to subtract from.
+*   **b** (**number**) – The number to subtract.
+
+<!---->
+
+*   \*\*Returns:\*- **number**: The difference of a and b.
 
 ### *static* multiply(a, b)
 
 Multiplies two numbers together.
 
-*   **Arguments:**
-    *   **a** (**number**) – The first number.
-    *   **b** (**number**) – The second number.
-*   **Returns:**
-    **number** – The product of a and b.
+**Arguments:**
+
+*   **a** (**number**) – The first number.
+*   **b** (**number**) – The second number.
+
+<!---->
+
+*   \*\*Returns:\*- **number**: The product of a and b.
 
 ### *static* divide(a, b)
 
 Divides the first number by the second.
 
-*   **Arguments:**
-    *   **a** (**number**) – The dividend.
-    *   **b** (**number**) – The divisor.
-*   **Throws:**
-    **Error** – If b is zero.
-*   **Returns:**
-    **number** – The quotient of a divided by b.
+**Arguments:**
+
+*   **a** (**number**) – The dividend.
+*   **b** (**number**) – The divisor.
+
+<!---->
+
+*   \*\*Throws:\*- **Error**: If b is zero.
+*   \*\*Returns:\*- **number**: The quotient of a divided by b.
 
 ### Document Classes
 
@@ -680,35 +814,37 @@ Creates a new Calculator instance.
 
 Performs a calculation with the given operands and operation.
 
-*   **Arguments:**
-    *   **a** (**number**) – The first operand.
-    *   **b** (**number**) – The second operand.
-    *   **operation** (**Operation**) – The operation to perform.
-*   **Throws:**
-    **Error** – If an invalid operation is provided.
-*   **Returns:**
-    **number** – The result of the calculation.
+**Arguments:**
+
+*   **a** (**number**) – The first operand.
+*   **b** (**number**) – The second operand.
+*   **operation** (**Operation**) – The operation to perform.
+
+<!---->
+
+*   \*\*Throws:\*- **Error**: If an invalid operation is provided.
+*   \*\*Returns:\*- **number**: The result of the calculation.
 
 ### Calculator.clearHistory()
 
 Clears the calculation history.
 
-*   **Returns:**
-    **void**
+**Returns:**
+**void**
 
 ### Calculator.getHistory()
 
 Returns the history of all calculations.
 
-*   **Returns:**
-    **Array.<CalculationResult>** – An array of calculation results.
+**Returns:**
+**Array.<CalculationResult>** – An array of calculation results.
 
 ### Calculator.getLastResult()
 
 Gets the last calculation result.
 
-*   **Returns:**
-    **CalculationResult|null** – The last calculation result, or null if no calculations have been made.
+**Returns:**
+**CalculationResult|null** – The last calculation result, or null if no calculations have been made.
 
 ### *class* ScientificCalculator()
 
@@ -718,47 +854,60 @@ A scientific calculator with additional mathematical functions.
 
 Calculates the cosine of an angle in radians.
 
-*   **Arguments:**
-    *   **radians** (**number**) – The angle in radians.
-*   **Returns:**
-    **number** – The cosine of the angle.
+**Arguments:**
+
+*   **radians** (**number**) – The angle in radians.
+
+<!---->
+
+*   \*\*Returns:\*- **number**: The cosine of the angle.
 
 ### ScientificCalculator.ln(n)
 
 Calculates the natural logarithm of a number.
 
-*   **Arguments:**
-    *   **n** (**number**) – The number.
-*   **Throws:**
-    **Error** – If n is not positive.
-*   **Returns:**
-    **number** – The natural logarithm of n.
+**Arguments:**
+
+*   **n** (**number**) – The number.
+
+<!---->
+
+*   \*\*Throws:\*- **Error**: If n is not positive.
+*   \*\*Returns:\*- **number**: The natural logarithm of n.
 
 ### ScientificCalculator.log10(n)
 
 Calculates the base-10 logarithm of a number.
 
-*   **Arguments:**
-    *   **n** (**number**) – The number.
-*   **Throws:**
-    **Error** – If n is not positive.
-*   **Returns:**
-    **number** – The base-10 logarithm of n.
+**Arguments:**
+
+*   **n** (**number**) – The number.
+
+<!---->
+
+*   \*\*Throws:\*- **Error**: If n is not positive.
+*   \*\*Returns:\*- **number**: The base-10 logarithm of n.
 
 ### ScientificCalculator.sin(radians)
 
 Calculates the sine of an angle in radians.
 
-*   **Arguments:**
-    *   **radians** (**number**) – The angle in radians.
-*   **Returns:**
-    **number** – The sine of the angle.
+**Arguments:**
+
+*   **radians** (**number**) – The angle in radians.
+
+<!---->
+
+*   \*\*Returns:\*- **number**: The sine of the angle.
 
 ### ScientificCalculator.tan(radians)
 
 Calculates the tangent of an angle in radians.
 
-*   **Arguments:**
-    *   **radians** (**number**) – The angle in radians.
-*   **Returns:**
-    **number** – The tangent of the angle.
+**Arguments:**
+
+*   **radians** (**number**) – The angle in radians.
+
+<!---->
+
+*   \*\*Returns:\*- **number**: The tangent of the angle.

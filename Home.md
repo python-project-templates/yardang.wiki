@@ -1,4 +1,4 @@
-<a href="https://github.com/python-project-templates/yardang">![yardang](https://github.com/python-project-templates/yardang/blob/main/docs/logo.png?raw=true)</a>
+<a href="https://github.com/python-project-templates/yardang"><img src="https://github.com/python-project-templates/yardang/blob/main/docs/logo.png?raw=true" alt="yardang" width="120"></a>
 
 # yardang
 
