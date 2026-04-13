@@ -267,6 +267,12 @@ Builds markdown output using sphinx-markdown-builder and post-processes it to be
 
 ### yardang.utils.get\_config(section='', base='tool.yardang')
 
+### yardang.utils.get\_config\_flex(section='', base='tool.yardang')
+
+Look up a config key, accepting both hyphens and underscores.
+
+Tries the hyphenated form first (TOML convention), then the underscored form (Sphinx convention). For example, looking up `html_extra_path` will try `html-extra-path` first, then `html_extra_path`.
+
 ## C++ Example
 
 This is an example of documenting C++ code using breathe integration.
