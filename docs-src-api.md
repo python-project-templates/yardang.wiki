@@ -25,6 +25,7 @@ yardang.build.generate_docs_configuration(
     autoapi_ignore: List | None = None,
     custom_css: Path | None = None,
     custom_js: Path | None = None,
+    html_output_dir: str | None = None,
     config_base: str | None = None,
     previous_versions: bool | None = False,
     adjust_arguments: Callable = None,
@@ -53,8 +54,9 @@ Configuration is read from the `[tool.yardang]` section of pyproject.toml by def
 *   **cname** – Custom domain name for GitHub Pages CNAME file.
 *   **pages** – List of page paths to include in the toctree.
 *   **use\_autoapi** – Whether to use sphinx-autoapi for Python API docs. Defaults to `None` (auto-detect).
-*   **custom\_css** – Path to custom CSS file. Defaults to bundled custom.css.
-*   **custom\_js** – Path to custom JavaScript file. Defaults to bundled custom.js.
+*   **custom\_css** – Path or raw content for custom CSS. When unset, falls back to a bundled per-theme `{theme}.css` then the generic `custom.css`.
+*   **custom\_js** – Path or raw content for custom JS. When unset, falls back to a bundled per-theme `{theme}.js` then the generic `custom.js`.
+*   **html\_output\_dir** – Directory where Sphinx writes HTML output. Custom CSS/JS are placed under `<html_output_dir>/_static`. Defaults to `docs/html`.
 *   **config\_base** – Base key in pyproject.toml for configuration. Defaults to `"tool.yardang"`.
 *   **previous\_versions** – Whether to generate previous versions documentation.
 *   **adjust\_arguments** – Callback to modify template arguments before rendering. Receives the args dict and should return the modified dict.
@@ -66,9 +68,7 @@ Configuration is read from the `[tool.yardang]` section of pyproject.toml by def
     : or the current directory if conf.py already exists.
 
 **Raises:**
-
-*   **FileNotFoundError** – If custom\_css or custom\_js paths don’t exist.
-*   **toml.TomlDecodeError** – If pyproject.toml is malformed.
+**toml.TomlDecodeError** – If pyproject.toml is malformed.
 
 ### Example
 
@@ -220,6 +220,7 @@ yardang.cli.build(
     use_autoapi: bool | None = None,
     custom_css: Path | None = None,
     custom_js: Path | None = None,
+    output: str = 'docs/html',
     config_base: str | None = 'tool.yardang',
     previous_versions: bool | None = False
 )
@@ -228,6 +229,23 @@ yardang.cli.build(
 ### yardang.cli.debug()
 
 ### yardang.cli.main()
+
+### `yardang.cli.preview()`
+
+```python
+yardang.cli.preview(
+    *,
+    themes: List[str] | None = None,
+    output: str = 'docs/html/_previews',
+    quiet: bool = False,
+    debug: bool = False,
+    pdb: bool = False
+)
+```
+
+Build the documentation once per theme for side-by-side comparison.
+
+For each theme in `themes` (defaulting to the themes yardang bundles defaults for), the docs are rendered into `<output>/<theme>`. Themes whose Sphinx package is not installed are skipped with a warning.
 
 ### `yardang.cli.wiki()`
 
