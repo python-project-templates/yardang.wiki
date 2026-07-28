@@ -20,16 +20,16 @@ yardang.build.generate_docs_configuration(
     docs_root: str | None = None,
     root: str | None = None,
     cname: str | None = None,
-    pages: List | None = None,
+    pages: list | None = None,
     use_autoapi: bool | None = None,
-    autoapi_ignore: List | None = None,
+    autoapi_ignore: list | None = None,
     custom_css: Path | None = None,
     custom_js: Path | None = None,
     html_output_dir: str | None = None,
     config_base: str | None = None,
     previous_versions: bool | None = False,
-    adjust_arguments: Callable = None,
-    adjust_template: Callable = None
+    adjust_arguments: Callable | None = None,
+    adjust_template: Callable | None = None
 )
 ```
 
@@ -119,15 +119,15 @@ yardang.build.generate_wiki_configuration(
     docs_root: str = '',
     root: str = '',
     cname: str = '',
-    pages: List | None = None,
+    pages: list | None = None,
     use_autoapi: bool | None = None,
-    autoapi_ignore: List | None = None,
+    autoapi_ignore: list | None = None,
     custom_css: Path | None = None,
     custom_js: Path | None = None,
     config_base: str = 'tool.yardang',
     previous_versions: bool | None = False,
-    adjust_arguments: Callable = None,
-    adjust_template: Callable = None
+    adjust_arguments: Callable | None = None,
+    adjust_template: Callable | None = None
 )
 ```
 
@@ -168,12 +168,12 @@ This adds the sphinx\_markdown\_builder extension and sets appropriate options f
 
 ````python
 yardang.build.run_doxygen_if_needed(
-    breathe_projects: Dict[str, str],
+    breathe_projects: dict[str, str],
     *,
     force: bool = False,
     quiet: bool = False
 )
-``` → Dict[str, bool]
+``` → dict[str, bool]
 
 Run doxygen for breathe projects if needed.
 
@@ -216,7 +216,7 @@ yardang.cli.build(
     docs_root: str | None = None,
     root: str | None = None,
     cname: str | None = None,
-    pages: List[Path] | None = None,
+    pages: list[Path] | None = None,
     use_autoapi: bool | None = None,
     custom_css: Path | None = None,
     custom_js: Path | None = None,
@@ -235,7 +235,7 @@ yardang.cli.build(
 ```python
 yardang.cli.preview(
     *,
-    themes: List[str] | None = None,
+    themes: list[str] | None = None,
     output: str = 'docs/html/_previews',
     quiet: bool = False,
     debug: bool = False,
@@ -266,7 +266,7 @@ yardang.cli.wiki(
     docs_root: str | None = None,
     root: str | None = None,
     cname: str | None = None,
-    pages: List[Path] | None = None,
+    pages: list[Path] | None = None,
     use_autoapi: bool | None = None,
     custom_css: Path | None = None,
     custom_js: Path | None = None,
