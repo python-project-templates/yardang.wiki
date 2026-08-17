@@ -5,13 +5,13 @@
 You can install from PyPI via `pip`:
 
 ```bash
-pip install yardang 
+pip install yardang
 ```
 
 The `furo` theme is included by default. To pull in the other bundled themes (`sphinxawesome_theme`, `shibuya`), install the `themes` extra:
 
 ```bash
-pip install yardang[themes] 
+pip install yardang[themes]
 ```
 
 ## Conda
@@ -19,7 +19,7 @@ pip install yardang[themes]
 You can install from `conda-forge` via `conda` (or `mamba`, etc):
 
 ```bash
-conda install yardang -c conda-forge 
+conda install yardang -c conda-forge
 ```
 
 ## Source
@@ -27,5 +27,7 @@ conda install yardang -c conda-forge
 `yardang` can also be built and installed from source:
 
 ```bash
-git clone https://github.com/python-project-templates/yardang.git cd yardang pip install -e . 
+git clone https://github.com/python-project-templates/yardang.git
+cd yardang
+pip install -e .
 ```

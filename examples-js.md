@@ -12,7 +12,19 @@ This is an example JavaScript project demonstrating sphinx-js documentation with
 ## Usage
 
 ```javascript
-import { Calculator, Operation, add, multiply } from 'calculator';  // Using standalone functions const sum = add(5, 3);  // 8 const product = multiply(4, 5);  // 20  // Using the Calculator class const calc = new Calculator(); calc.calculate(10, 5, Operation.ADD);  // 15 calc.calculate(20, 4, Operation.DIVIDE);  // 5  // View history console.log(calc.getHistory()); 
+import { Calculator, Operation, add, multiply } from 'calculator';
+
+// Using standalone functions
+const sum = add(5, 3);  // 8
+const product = multiply(4, 5);  // 20
+
+// Using the Calculator class
+const calc = new Calculator();
+calc.calculate(10, 5, Operation.ADD);  // 15
+calc.calculate(20, 4, Operation.DIVIDE);  // 5
+
+// View history
+console.log(calc.getHistory());
 ```
 
 ## Documentation

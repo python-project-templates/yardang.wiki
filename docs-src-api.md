@@ -191,7 +191,9 @@ For each project in breathe_projects, checks if the XML output directory exists.
 ### Example
 
 ```pycon
->>> results = run_doxygen_if_needed({"mylib": "docs/xml"}) >>> if results.get("mylib"): ...
+>>> results = run_doxygen_if_needed({"mylib": "docs/xml"})
+>>> if results.get("mylib"):
+...
 print("Doxygen ran successfully")
 ````
 
@@ -310,7 +312,9 @@ The [Calculator](api#calculatorclasscalc_1_1_calculator) class provides methods 
 Example usage:
 
 ```default
-[calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc); double result = [calc](#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
+[calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc);
+double result = [calc](#calculatornamespacecalc).add(5.0, 3.0);
+std::cout << "Result: " << result << std::endl;
 ```
 
 > \[!NOTE]
@@ -571,7 +575,9 @@ The [Calculator](api#calculatorclasscalc_1_1_calculator) class provides methods 
 Example usage:
 
 ```default
-[calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc); double result = [calc](#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
+[calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc);
+double result = [calc](#calculatornamespacecalc).add(5.0, 3.0);
+std::cout << "Result: " << result << std::endl;
 ```
 
 > \[!NOTE]
@@ -728,7 +734,11 @@ This crate provides basic arithmetic operations and a calculator struct that mai
 ##### Example
 
 ```rust
-use calculator::{Calculator, Operation};  let mut calc = Calculator::new(); let result = calc.calculate(5.0, 3.0, Operation::Add); assert_eq!(result, 8.0); 
+use calculator::{Calculator, Operation};
+
+let mut calc = Calculator::new();
+let result = calc.calculate(5.0, 3.0, Operation::Add);
+assert_eq!(result, 8.0);
 ```
 
 #### Structs
@@ -755,7 +765,11 @@ The `Calculator` struct maintains a history of all operations performed, allowin
 #### Examples
 
 ```rust
-use calculator::Calculator;  let mut calc = Calculator::new(); let sum = calc.add(10.0, 5.0); assert_eq!(sum, 15.0); 
+use calculator::Calculator;
+
+let mut calc = Calculator::new();
+let sum = calc.add(10.0, 5.0);
+assert_eq!(sum, 15.0);
 ```
 
 ### pub struct ScientificCalculator(/\* private fields \*/);

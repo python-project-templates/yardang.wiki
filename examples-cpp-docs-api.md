@@ -13,7 +13,9 @@ The [Calculator](#calculatorclasscalc_1_1_calculator) class provides methods for
 Example usage:
 
 ```default
-[calc::Calculator](#calculatorclasscalc_1_1_calculator) [calc](api#calculatornamespacecalc); double result = [calc](api#calculatornamespacecalc).add(5.0, 3.0); std::cout << "Result: " << result << std::endl;
+[calc::Calculator](#calculatorclasscalc_1_1_calculator) [calc](api#calculatornamespacecalc);
+double result = [calc](api#calculatornamespacecalc).add(5.0, 3.0);
+std::cout << "Result: " << result << std::endl;
 ```
 
 > \[!NOTE]

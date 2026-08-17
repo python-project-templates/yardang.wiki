@@ -12,7 +12,9 @@ A simple calculator library demonstrating Rust documentation with sphinx-rust.
 ## Usage
 
 ```rust
-use calculator::{Calculator, Operation};  fn main() {
+use calculator::{Calculator, Operation};
+
+fn main() {
 let mut calc = Calculator::new();
 // Basic operations
 let sum = calc.add(5.0, 3.0);
@@ -22,16 +24,20 @@ println!("4 * 7 = {}", product);
 // View history
 for result in calc.history() {
 println!("{}", result);
-} } 
+}
+}
 ```
 
 ## Scientific Calculator
 
 ```rust
-use calculator::ScientificCalculator;  fn main() {
+use calculator::ScientificCalculator;
+
+fn main() {
 let mut sci = ScientificCalculator::new();
 sci.set_use_degrees(true);
 println!("sin(90°) = {}", sci.sin(90.0));
 println!("sqrt(16) = {}", sci.sqrt(16.0));
-println!("2^10 = {}", sci.pow(2.0, 10.0)); } 
+println!("2^10 = {}", sci.pow(2.0, 10.0));
+}
 ```

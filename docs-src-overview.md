@@ -19,7 +19,7 @@
 `yardang` builds Sphinx via a CLI, which will build docs into `docs/html`:
 
 ```bash
-yardang build 
+yardang build
 ```
 
 ### GitHub Pages
@@ -27,15 +27,21 @@ yardang build
 The goal of this project is to make it as easy as possible to use Sphinx. The following yaml should be all it takes to integrate your project with GitHub Pages, **without changing anything in your existing repository**.
 
 ```yaml
-name: Docs on:   push:
+name: Docs
+on:
+  push:
 branches: ["main"]
 tags: ["v*"]
 paths-ignore: ["LICENSE",
-"README.md"] permissions:
-contents: write jobs:   docs:
+"README.md"]
+permissions:
+contents: write
+jobs:
+  docs:
 runs-on: ubuntu-latest
 steps:
 - uses: actions-ext/yardang@main
 with:
-token: ${{ secrets.GITHUB_TOKEN }}  
+token: ${{ secrets.GITHUB_TOKEN }}
+
 ```

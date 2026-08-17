@@ -13,7 +13,11 @@ This crate provides basic arithmetic operations and a calculator struct that mai
 ### Example
 
 ```rust
-use calculator::{Calculator, Operation};  let mut calc = Calculator::new(); let result = calc.calculate(5.0, 3.0, Operation::Add); assert_eq!(result, 8.0); 
+use calculator::{Calculator, Operation};
+
+let mut calc = Calculator::new();
+let result = calc.calculate(5.0, 3.0, Operation::Add);
+assert_eq!(result, 8.0);
 ```
 
 ## Structs

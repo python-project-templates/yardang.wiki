@@ -8,5 +8,6 @@ print("hello world!")
 
 ```myst
 -ansi
-hello world!  
+hello world!
+
 ```
