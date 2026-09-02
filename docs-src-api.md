@@ -197,6 +197,10 @@ For each project in breathe_projects, checks if the XML output directory exists.
 print("Doxygen ran successfully")
 ````
 
+### yardang.build.theme\_module(theme: str) → str
+
+Return the importable module that provides `theme`.
+
 ### yardang.cli
 
 ### `yardang.cli.build()`
