@@ -19,6 +19,7 @@ yardang.build.generate_docs_configuration(
     theme: str | None = None,
     docs_root: str | None = None,
     root: str | None = None,
+    source_dir: str | None = None,
     cname: str | None = None,
     pages: list | None = None,
     use_autoapi: bool | None = None,
@@ -51,6 +52,7 @@ Configuration is read from the `[tool.yardang]` section of pyproject.toml by def
 *   **theme** – Sphinx theme name. Defaults to `"furo"`.
 *   **docs\_root** – Base URL for hosted documentation. Used for canonical URLs.
 *   **root** – Path to README or index file to use as documentation root.
+*   **source\_dir** – Existing Sphinx source directory. When set, root names an existing document relative to this directory and no index is generated.
 *   **cname** – Custom domain name for GitHub Pages CNAME file.
 *   **pages** – List of page paths to include in the toctree.
 *   **use\_autoapi** – Whether to use sphinx-autoapi for Python API docs. Defaults to `None` (auto-detect).
@@ -211,6 +213,7 @@ yardang.cli.build(
     quiet: bool = False,
     debug: bool = False,
     pdb: bool = False,
+    warning_is_error: bool = False,
     project: str | None = None,
     title: str | None = None,
     module: str | None = None,
@@ -221,6 +224,7 @@ yardang.cli.build(
     theme: str | None = None,
     docs_root: str | None = None,
     root: str | None = None,
+    source_dir: str | None = None,
     cname: str | None = None,
     pages: list[Path] | None = None,
     use_autoapi: bool | None = None,
