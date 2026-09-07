@@ -8,7 +8,6 @@
 
 ```python
 yardang.build.generate_docs_configuration(
-    *,
     project: str | None = None,
     title: str | None = None,
     module: str | None = None,
@@ -109,7 +108,6 @@ with generate_docs_configuration(adjust_arguments=customize) as config_dir:
 
 ```python
 yardang.build.generate_wiki_configuration(
-    *,
     project: str = '',
     title: str = '',
     module: str = '',
@@ -171,7 +169,6 @@ This adds the sphinx\_markdown\_builder extension and sets appropriate options f
 ````python
 yardang.build.run_doxygen_if_needed(
     breathe_projects: dict[str, str],
-    *,
     force: bool = False,
     quiet: bool = False
 )
@@ -209,7 +206,6 @@ Return the importable module that provides `theme`.
 
 ```python
 yardang.cli.build(
-    *,
     quiet: bool = False,
     debug: bool = False,
     pdb: bool = False,
@@ -244,7 +240,6 @@ yardang.cli.build(
 
 ```python
 yardang.cli.preview(
-    *,
     themes: list[str] | None = None,
     output: str = 'docs/html/_previews',
     quiet: bool = False,
@@ -261,7 +256,6 @@ For each theme in `themes` (defaulting to the themes yardang bundles defaults fo
 
 ```python
 yardang.cli.wiki(
-    *,
     quiet: bool = False,
     debug: bool = False,
     pdb: bool = False,
@@ -723,79 +717,9 @@ The square root of value.
 
 ## Rust Example
 
-This is an example of documenting Rust code using sphinx-rust integration.
+This is an example of documenting Rust code using sphinxcontrib-rust integration.
 
-### Document a Crate
-
-Use `rust:crate` to document an entire Rust crate:
-
-Version: 0.1.0
-
-### pub mod calculator;[\[source\]](../../api/crates/calculator/code/calculator.md#rust-code-calculator)
-
-#### Calculator Library
-
-A simple calculator library demonstrating Rust documentation with sphinx-rust.
-
-This crate provides basic arithmetic operations and a calculator struct that maintains a history of operations.
-
-##### Example
-
-```rust
-use calculator::{Calculator, Operation};
-
-let mut calc = Calculator::new();
-let result = calc.calculate(5.0, 3.0, Operation::Add);
-assert_eq!(result, 8.0);
-```
-
-#### Structs
-
-| [`Calculator`](calculator::Calculator#calculator-Calculator)                               | A calculator that performs basic arithmetic operations.         |
-|-----------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
-| [`ScientificCalculator`](calculator::ScientificCalculator#calculator-ScientificCalculator) | A scientific calculator with additional mathematical functions. |
-
-#### Enums
-
-| [`CalculatorError`](calculator::CalculatorError#calculator-CalculatorError)   | Errors that can occur during calculator operations.   |
-|--------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
-
-### Document Individual Items
-
-Or document specific structs, enums, and functions:
-
-### pub struct Calculator(/\* private fields \*/);
-
-A calculator that performs basic arithmetic operations.
-
-The `Calculator` struct maintains a history of all operations performed, allowing users to review previous calculations.
-
-#### Examples
-
-```rust
-use calculator::Calculator;
-
-let mut calc = Calculator::new();
-let sum = calc.add(10.0, 5.0);
-assert_eq!(sum, 15.0);
-```
-
-### pub struct ScientificCalculator(/\* private fields \*/);
-
-A scientific calculator with additional mathematical functions.
-
-Extends the basic \[`Calculator`] with trigonometric, logarithmic, and other advanced mathematical operations.
-
-### pub struct CalculatorError {    DivisionByZero(...),    Overflow(...),}
-
-Errors that can occur during calculator operations.
-
-#### Variants
-
-*   **DivisionByZero:**
-    Attempted to divide by zero.
-*   **Overflow:**
-    The result overflowed.
+Unlike the C++ and JavaScript examples below, the Rust pages are not written by hand. `sphinx-rustdocgen` reads each crate listed under `[tool.yardang.sphinx-rust]` and writes a page per module into the configured `doc-dir`, so the only thing to author is a toctree pointing at the result:
 
 ## JavaScript Example
 
