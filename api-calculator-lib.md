@@ -2,29 +2,21 @@
 
 ### crate calculator
 
-# Calculator Library
+### Calculator Library
 
 A simple calculator library demonstrating Rust documentation with sphinx-rust.
 
 This crate provides basic arithmetic operations and a calculator struct that maintains a history of operations.
 
-## Example
+### Example
 
-    ``
+```rust
+use calculator::{Calculator, Operation};
 
-<!---->
-
-    `
-
-rust use calculator::{Calculator, Operation};
-
-let mut calc = Calculator::new(); let result = calc.calculate(5.0, 3.0, Operation::Add); assert\_eq!(result, 8.0);
-
-    ``
-
-<!---->
-
-    `
+let mut calc = Calculator::new();
+let result = calc.calculate(5.0, 3.0, Operation::Add);
+assert_eq!(result, 8.0);
+```
 
 ### Enums
 
@@ -76,25 +68,17 @@ Division operation (/)
 
 A calculator that performs basic arithmetic operations.
 
-The Calculator struct maintains a history of all operations performed, allowing users to review previous calculations.
+The `Calculator` struct maintains a history of all operations performed, allowing users to review previous calculations.
 
-# Examples
+### Examples
 
-    ``
+```rust
+use calculator::Calculator;
 
-<!---->
-
-    `
-
-rust use calculator::Calculator;
-
-let mut calc = Calculator::new(); let sum = calc.add(10.0, 5.0); assert\_eq!(sum, 15.0);
-
-    ``
-
-<!---->
-
-    `
+let mut calc = Calculator::new();
+let sum = calc.add(10.0, 5.0);
+assert_eq!(sum, 15.0);
+```
 
 ### Implementations
 
@@ -106,113 +90,90 @@ let mut calc = Calculator::new(); let sum = calc.add(10.0, 5.0); assert\_eq!(sum
 
 Adds two numbers together.
 
-# Arguments
+### Arguments
 
-*   a - The first operand
-*   b - The second operand
+*   `a` - The first operand
+*   `b` - The second operand
 
-# Returns
+### Returns
 
-The sum of a and b.
+The sum of `a` and `b`.
 
-# Examples
+### Examples
 
-    ``
+```rust
+use calculator::Calculator;
 
-<!---->
-
-    `
-
-rust use calculator::Calculator;
-
-let mut calc = Calculator::new(); assert\_eq!(calc.add(2.0, 3.0), 5.0);
-
-    ``
-
-<!---->
-
-    `
+let mut calc = Calculator::new();
+assert_eq!(calc.add(2.0, 3.0), 5.0);
+```
 
 ### fn calculate(\&mut self, a: f64, b: f64, op: [Operation](#calculator-Operation)) -> f64
 
 Performs a calculation using the specified operation.
 
-# Arguments
+### Arguments
 
-*   a - The first operand
-*   b - The second operand
-*   op - The operation to perform
+*   `a` - The first operand
+*   `b` - The second operand
+*   `op` - The operation to perform
 
-# Returns
+### Returns
 
 The result of the operation.
 
-# Panics
+### Panics
 
-Panics if dividing by zero. Use \[Calculator::divide] for safe division.
+Panics if dividing by zero. Use [`Calculator::divide`](#calculator-Calculator-divide) for safe division.
 
 ### fn clear\_history(\&mut self)
 
 Clears the operation history.
 
-# Examples
+### Examples
 
-    ``
+```rust
+use calculator::Calculator;
 
-<!---->
-
-    `
-
-rust use calculator::Calculator;
-
-let mut calc = Calculator::new(); calc.add(1.0, 2.0); assert!(!calc.history().is\_empty()); calc.clear\_history(); assert!(calc.history().is\_empty());
-
-    ``
-
-<!---->
-
-    `
+let mut calc = Calculator::new();
+calc.add(1.0, 2.0);
+assert!(!calc.history().is_empty());
+calc.clear_history();
+assert!(calc.history().is_empty());
+```
 
 ### fn divide(\&mut self, a: f64, b: f64) -> Result\<f64, [CalculatorError](#calculator-CalculatorError)>
 
 Divides the first number by the second.
 
-# Arguments
+### Arguments
 
-*   a - The dividend
-*   b - The divisor
+*   `a` - The dividend
+*   `b` - The divisor
 
-# Returns
+### Returns
 
-The quotient a / b, or an error if b is zero.
+The quotient `a / b`, or an error if `b` is zero.
 
-# Errors
+### Errors
 
-Returns a DivisionByZero error if b is zero.
+Returns a `DivisionByZero` error if `b` is zero.
 
-# Examples
+### Examples
 
-    ``
+```rust
+use calculator::Calculator;
 
-<!---->
-
-    `
-
-rust use calculator::Calculator;
-
-let mut calc = Calculator::new(); assert\_eq!(calc.divide(10.0, 2.0).unwrap(), 5.0); assert!(calc.divide(10.0, 0.0).is\_err());
-
-    ``
-
-<!---->
-
-    `
+let mut calc = Calculator::new();
+assert_eq!(calc.divide(10.0, 2.0).unwrap(), 5.0);
+assert!(calc.divide(10.0, 0.0).is_err());
+```
 
 ### fn history(\&self) -> &\[[OperationResult](#calculator-OperationResult)]
 
 Returns a reference to the operation history.
 
-# Returns
+### Returns
 
 A slice containing all operations performed by this calculator.
 
@@ -220,89 +181,62 @@ A slice containing all operations performed by this calculator.
 
 Multiplies two numbers together.
 
-# Arguments
+### Arguments
 
-*   a - The first factor
-*   b - The second factor
+*   `a` - The first factor
+*   `b` - The second factor
 
-# Returns
+### Returns
 
-The product of a and b.
+The product of `a` and `b`.
 
-# Examples
+### Examples
 
-    ``
+```rust
+use calculator::Calculator;
 
-<!---->
-
-    `
-
-rust use calculator::Calculator;
-
-let mut calc = Calculator::new(); assert\_eq!(calc.multiply(3.0, 4.0), 12.0);
-
-    ``
-
-<!---->
-
-    `
+let mut calc = Calculator::new();
+assert_eq!(calc.multiply(3.0, 4.0), 12.0);
+```
 
 ### fn new() -> Self
 
 Creates a new Calculator instance with an empty history.
 
-# Returns
+### Returns
 
-A new Calculator with no operation history.
+A new `Calculator` with no operation history.
 
-# Examples
+### Examples
 
-    ``
+```rust
+use calculator::Calculator;
 
-<!---->
-
-    `
-
-rust use calculator::Calculator;
-
-let calc = Calculator::new(); assert!(calc.history().is\_empty());
-
-    ``
-
-<!---->
-
-    `
+let calc = Calculator::new();
+assert!(calc.history().is_empty());
+```
 
 ### fn subtract(\&mut self, a: f64, b: f64) -> f64
 
 Subtracts the second number from the first.
 
-# Arguments
+### Arguments
 
-*   a - The minuend
-*   b - The subtrahend
+*   `a` - The minuend
+*   `b` - The subtrahend
 
-# Returns
+### Returns
 
-The difference a - b.
+The difference `a - b`.
 
-# Examples
+### Examples
 
-    ``
+```rust
+use calculator::Calculator;
 
-<!---->
-
-    `
-
-rust use calculator::Calculator;
-
-let mut calc = Calculator::new(); assert\_eq!(calc.subtract(10.0, 4.0), 6.0);
-
-    ``
-
-<!---->
-
-    `
+let mut calc = Calculator::new();
+assert_eq!(calc.subtract(10.0, 4.0), 6.0);
+```
 
 ### struct OperationResult
 
@@ -332,7 +266,7 @@ The calculated result
 
 A scientific calculator with additional mathematical functions.
 
-Extends the basic \[Calculator] with trigonometric, logarithmic, and other advanced mathematical operations.
+Extends the basic [`Calculator`](api#Calculator) with trigonometric, logarithmic, and other advanced mathematical operations.
 
 ### Implementations
 
@@ -352,11 +286,11 @@ Returns a mutable reference to the underlying basic calculator.
 
 Calculates the cosine of an angle.
 
-# Arguments
+### Arguments
 
-*   angle - The angle (in degrees or radians based on settings)
+*   `angle` - The angle (in degrees or radians based on settings)
 
-# Returns
+### Returns
 
 The cosine of the angle.
 
@@ -364,11 +298,11 @@ The cosine of the angle.
 
 Calculates the natural logarithm of a number.
 
-# Arguments
+### Arguments
 
-*   x - The number (must be positive)
+*   `x` - The number (must be positive)
 
-# Returns
+### Returns
 
 The natural logarithm of x, or an error if x <= 0.
 
@@ -382,32 +316,32 @@ By default, trigonometric functions use radians.
 
 Raises a number to a power.
 
-# Arguments
+### Arguments
 
-*   base - The base number
-*   exponent - The exponent
+*   `base` - The base number
+*   `exponent` - The exponent
 
-# Returns
+### Returns
 
-base raised to the power of exponent.
+`base` raised to the power of `exponent`.
 
 ### fn set\_use\_degrees(\&mut self, use\_degrees: bool)
 
 Sets whether to use degrees for trigonometric functions.
 
-# Arguments
+### Arguments
 
-*   use\_degrees - If true, trig functions expect degrees; if false, radians.
+*   `use_degrees` - If true, trig functions expect degrees; if false, radians.
 
 ### fn sin(\&self, angle: f64) -> f64
 
 Calculates the sine of an angle.
 
-# Arguments
+### Arguments
 
-*   angle - The angle (in degrees or radians based on settings)
+*   `angle` - The angle (in degrees or radians based on settings)
 
-# Returns
+### Returns
 
 The sine of the angle.
 
@@ -415,10 +349,10 @@ The sine of the angle.
 
 Calculates the square root of a number.
 
-# Arguments
+### Arguments
 
-*   x - The number (must be non-negative)
+*   `x` - The number (must be non-negative)
 
-# Returns
+### Returns
 
 The square root of x, or NaN if x is negative.
