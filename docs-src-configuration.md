@@ -245,7 +245,7 @@ Build the docs once per theme to compare them side-by-side:
 yardang preview
 ```
 
-This renders the documentation into `docs/html/_previews/<theme>/` for each bundled theme (`furo`, `sphinxawesome_theme`, `shibuya`, `fuma`). Themes whose package is not installed are skipped. Restrict the set with `--themes`:
+This renders the documentation into `docs/html/_previews/<theme>/` for each bundled theme (`furo`, `sphinxawesome_theme`, `shibuya`, `fuma`, `klink`). Themes whose package is not installed are skipped. Restrict the set with `--themes`:
 
 ```bash
 yardang preview --themes furo --themes shibuya
@@ -263,6 +263,7 @@ When this runs in CI before the GitHub Pages deploy (as in `yardang`’s own [`d
 *   [`/_previews/sphinxawesome_theme/`](https://yardang.python-templates.dev/_previews/sphinxawesome_theme/)
 *   [`/_previews/shibuya/`](https://yardang.python-templates.dev/_previews/shibuya/)
 *   [`/_previews/fuma/`](https://yardang.python-templates.dev/_previews/fuma/)
+*   [`/_previews/klink/`](https://yardang.python-templates.dev/_previews/klink/)
 
 ## `source-dir`
 
