@@ -287,6 +287,14 @@ Builds markdown output using sphinx-markdown-builder and post-processes it to be
 
 ### yardang.utils
 
+### *class* yardang.utils.HtmlTitle
+
+Bases: `str`
+
+A title carrying markup that degrades to plain text for the `<title>` tag.
+
+Themes render `docstitle` into the header verbatim but escape it for the browser tab; `__html__` is what the `|e` and `|striptags` filters pick up.
+
 ### yardang.utils.get\_config(section='', base='tool.yardang')
 
 ### yardang.utils.get\_config\_flex(section='', base='tool.yardang')
