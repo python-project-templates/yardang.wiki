@@ -48,15 +48,15 @@ Configuration is read from the `[tool.yardang]` section of pyproject.toml by def
 *   **author** – Author name. Falls back to first entry in `[project].authors`.
 *   **copyright** – Copyright string. Falls back to author name.
 *   **version** – Version string. Falls back to `[project].version`.
-*   **theme** – Sphinx theme name. Defaults to `"furo"`.
+*   **theme** – Sphinx theme name. Defaults to `"fuma"`.
 *   **docs\_root** – Base URL for hosted documentation. Used for canonical URLs.
 *   **root** – Path to README or index file to use as documentation root.
 *   **source\_dir** – Existing Sphinx source directory. When set, root names an existing document relative to this directory and no index is generated.
 *   **cname** – Custom domain name for GitHub Pages CNAME file.
 *   **pages** – List of page paths to include in the toctree.
 *   **use\_autoapi** – Whether to use sphinx-autoapi for Python API docs. Defaults to `None` (auto-detect).
-*   **custom\_css** – Path or raw content for custom CSS. When unset, falls back to a bundled per-theme `{theme}.css` then the generic `custom.css`.
-*   **custom\_js** – Path or raw content for custom JS. When unset, falls back to a bundled per-theme `{theme}.js` then the generic `custom.js`.
+*   **custom\_css** – Path or raw content for custom CSS. When unset, the bundled generic `custom.css` is used, then the bundled `{theme}.css` when the theme ships one. An explicit value replaces both.
+*   **custom\_js** – Path or raw content for custom JS. When unset, the bundled generic `custom.js` is used, then the bundled `{theme}.js` when the theme ships one. An explicit value replaces both.
 *   **html\_output\_dir** – Directory where Sphinx writes HTML output. Custom CSS/JS are placed under `<html_output_dir>/_static`. Defaults to `docs/html`.
 *   **config\_base** – Base key in pyproject.toml for configuration. Defaults to `"tool.yardang"`.
 *   **previous\_versions** – Whether to generate previous versions documentation.
@@ -115,7 +115,7 @@ yardang.build.generate_wiki_configuration(
     author: str | None = '',
     copyright: str | None = '',
     version: str | None = '',
-    theme: str | None = 'furo',
+    theme: str | None = 'fuma',
     docs_root: str | None = '',
     root: str | None = '',
     cname: str | None = '',
@@ -146,7 +146,7 @@ This adds the sphinx\_markdown\_builder extension and sets appropriate options f
 *   **author** – Author name. Falls back to first entry in `[project].authors`.
 *   **copyright** – Copyright string. Falls back to author name.
 *   **version** – Version string. Falls back to `[project].version`.
-*   **theme** – Sphinx theme name. Defaults to `"furo"`.
+*   **theme** – Sphinx theme name. Defaults to `"fuma"`.
 *   **docs\_root** – Base URL for hosted documentation. Used for canonical URLs.
 *   **root** – Path to README or index file to use as documentation root.
 *   **cname** – Custom domain name for GitHub Pages CNAME file.
