@@ -9,11 +9,21 @@
 
 [`yardang`](https://www.britannica.com/science/yardang) makes building [Sphinx](https://www.sphinx-doc.org/en/master/) easy.
 
+:margin: 4 4 0 0 :gutter: 1
+
+:link: docs/src/overview.html :link-type: url
+
 About `yardang` and how it works.
+
+:link: docs/src/installation.html :link-type: url
 
 Install `yardang` from PyPI, Conda Forge, or build from source.
 
+:link: docs/src/configuration.html :link-type: url
+
 Learn how to configure your repository.
+
+:link: https://github.com/python-project-templates/yardang :link-type: url
 
 Star, Fork, or contribute on GitHub.
 
