@@ -322,8 +322,8 @@ The [Calculator](api#calculatorclasscalc_1_1_calculator) class provides methods 
 Example usage:
 
 ```default
-[calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc);
-double result = [calc](#calculatornamespacecalc).add(5.0, 3.0);
+calc::Calculator calc;
+double result = calc.[add](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)(5.0, 3.0);
 std::cout << "Result: " << result << std::endl;
 ```
 
@@ -585,8 +585,8 @@ The [Calculator](api#calculatorclasscalc_1_1_calculator) class provides methods 
 Example usage:
 
 ```default
-[calc::Calculator](api#calculatorclasscalc_1_1_calculator) [calc](#calculatornamespacecalc);
-double result = [calc](#calculatornamespacecalc).add(5.0, 3.0);
+calc::Calculator calc;
+double result = calc.[add](api#calculatorclasscalc_1_1_calculator_1a02adca23edb571d1230a5b053a626c9a)(5.0, 3.0);
 std::cout << "Result: " << result << std::endl;
 ```
 
